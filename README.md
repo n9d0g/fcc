@@ -6,10 +6,10 @@ Managed with [pnpm](https://pnpm.io/) workspaces. Releases on `main` are handled
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) v24+ (see `.node-version`)
+- [Node.js](https://nodejs.org/) v26 (see `.node-version`)
 - [pnpm](https://pnpm.io/) v10+
 
-The [Vite+](https://viteplus.dev) global CLI, fnm and mise pick up `.node-version` automatically (nvm only reads `.nvmrc`, so run `nvm use 24` there).
+The [Vite+](https://viteplus.dev) global CLI, fnm and mise pick up `.node-version` automatically (nvm only reads `.nvmrc`, so run `nvm use 26` there).
 
 ## Getting started
 
