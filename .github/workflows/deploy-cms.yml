@@ -6,18 +6,27 @@ on:
     paths: ['apps/cms/**']
   workflow_dispatch:
 
+# Studio deploys run one at a time and are never cancelled partway.
 concurrency:
   group: deploy-cms
-  cancel-in-progress: true
+  cancel-in-progress: false
+
+env:
+  SITE_NAME: Sanity Studio
+  DEPLOY_URL: https://fcc.sanity.studio
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
 
       - name: Setup Vite+
+        id: setup
         uses: voidzero-dev/setup-vp@v1.22.0
         with:
           node-version-file: .node-version
@@ -31,37 +40,16 @@ jobs:
 
       - name: Notify Discord
         if: always()
-        env:
-          DEPLOY_OUTCOME: ${{ steps.deploy.outcome }}
-          STUDIO_URL: https://fcc.sanity.studio
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-        run: |
-          if [ -z "$DISCORD_WEBHOOK_URL" ]; then
-            echo "DISCORD_WEBHOOK_URL is not set, skipping notification."
-            exit 0
-          fi
-
-          COMMIT_SHA=$(git rev-parse --short HEAD)
-          COMMIT_MSG=$(git log -1 --pretty=%B | tr '\n' ' ' | cut -c1-100)
-          BRANCH="${GITHUB_REF#refs/heads/}"
-          DEPLOY_TIME=$(TZ='America/New_York' date '+%Y-%m-%d %H:%M:%S %Z')
-
-          case "$DEPLOY_OUTCOME" in
-            success) HEADING="🚀 **Sanity Studio** deployed successfully!" ;;
-            failure) HEADING="❌ **Sanity Studio** deployment failed!" ;;
-            *) HEADING="⚠️ **Sanity Studio** deployment status: ${DEPLOY_OUTCOME}" ;;
-          esac
-
-          PAYLOAD=$(jq -n \
-            --arg heading "$HEADING" \
-            --arg branch "$BRANCH" \
-            --arg sha "$COMMIT_SHA" \
-            --arg details "$COMMIT_MSG" \
-            --arg time "$DEPLOY_TIME" \
-            --arg url "$STUDIO_URL" \
-            '{content: ($heading + "\n\n```\nBranch: " + $branch + "\nCommit: " + $sha + "\nDetails: " + $details + "\nTime: " + $time + "\n```\n\n🔗 **Studio:** " + $url), flags: 4}')
-
-          curl -fsS -H "Content-Type: application/json" \
-            -X POST \
-            -d "$PAYLOAD" \
-            "$DISCORD_WEBHOOK_URL"
+        uses: n9d0g/baseline/actions/notify-discord@main
+        with:
+          webhook-url: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          site-name: ${{ env.SITE_NAME }}
+          site-url: ${{ env.DEPLOY_URL }}
+          steps: |
+            Install=${{ steps.setup.outcome }}
+            Deploy=${{ steps.deploy.outcome }}
+          deployed: ${{ steps.deploy.outcome }}
+          job-status: ${{ job.status }}
+          # Pushes say nothing; a manual run says so.
+          fields: >-
+            [{"name": "Trigger", "inline": true, "value": "${{ github.event_name != 'push' && github.event_name || '' }}"}]
