@@ -96,8 +96,6 @@ export default defineConfig({
       "vite.config.js*",
       "pnpm-lock.yaml",
       "pnpm-workspace.yaml",
-      "CHANGELOG.md",
-      ".release-please-manifest.json",
       // Generated: wrangler types / rendered email HTML
       "worker-configuration.d.ts",
       "supabase/templates",
