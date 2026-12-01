@@ -13,7 +13,7 @@ describe('SupabaseChangeEmail email', () => {
 			/href="\{\{ \.RedirectTo \}\}\?token_hash=\{\{ \.TokenHash \}\}&(amp;)?type=email_change"/
 		)
 
-		// Regenerate with `pnpm test:unit -u`, then paste into Supabase
+		// Regenerate with `pnpm test -u`, then paste into Supabase
 		await expect(html).toMatchFileSnapshot(
 			'../../../supabase/templates/change-email.html'
 		)

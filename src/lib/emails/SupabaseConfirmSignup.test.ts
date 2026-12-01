@@ -12,7 +12,7 @@ describe('SupabaseConfirmSignup email', () => {
 			/href="\{\{ \.RedirectTo \}\}\?mode=confirm&(amp;)?email=\{\{ \.Email \| urlquery \}\}&(amp;)?token=\{\{ \.Token \}\}"/
 		)
 
-		// Regenerate with `pnpm test:unit -u`, then paste into Supabase
+		// Regenerate with `pnpm test -u`, then paste into Supabase
 		await expect(html).toMatchFileSnapshot(
 			'../../../supabase/templates/confirm-signup.html'
 		)
