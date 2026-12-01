@@ -53,10 +53,10 @@ If the cert files are missing, Vite falls back to plain HTTP. Port 443 needs no 
 | `pnpm build`                         | Production build for Cloudflare               |
 | `pnpm preview`                       | Build and run locally with Wrangler           |
 | `pnpm deploy`                        | Deploy to Cloudflare (requires Wrangler auth) |
-| `pnpm lint` / `pnpm format`          | Format + lint check (`vp check`) / autofix    |
-| `pnpm check`                         | Svelte/TypeScript check                       |
-| `pnpm test`                          | Playwright tests                              |
-| `pnpm test:unit`                     | Unit tests (`vp test`)                        |
+| `pnpm check`                         | Format check, lint, svelte-check and CMS tsc  |
+| `pnpm format`                        | Fix formatting (`vp fmt`)                     |
+| `pnpm test`                          | Unit tests, once (`vp test run`)              |
+| `pnpm test:e2e`                      | Playwright tests                              |
 | `pnpm cms:build` / `pnpm cms:deploy` | Build or deploy Sanity Studio                 |
 | `pnpm clean` / `pnpm fresh`          | Remove artifacts and reinstall                |
 
