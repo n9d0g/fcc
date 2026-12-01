@@ -87,6 +87,10 @@ wrangler secret put CRON_SECRET
 
 Every pull request to `dev` or `main` runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml), which calls [n9d0g/baseline](https://github.com/n9d0g/baseline)'s shared workflow: `pnpm check`, `pnpm test`, then `pnpm test:e2e` on chromium, firefox and webkit. It uses placeholder Supabase settings and no secrets. The deploy after a merge skips check and test when CI already passed on exactly that code.
 
+### Branches and merging
+
+Every change goes to `dev` in a PR, which is squash-merged (its title becomes the commit). `dev` reaches `main` through a `dev` → `main` promotion PR, merged with a **merge commit**: a squashed promotion would never move the branches' merge-base, so `dev` and `main` would drift and later promotions would conflict. No PR goes to `main` directly, and branches are deleted on merge.
+
 ### Deploys (Cloudflare Workers)
 
 Branches map to Workers environments:
@@ -120,7 +124,7 @@ Delete in Cloudflare DNS: apex `A` (`76.76.21.21`), both `www` `A` records, both
 
 ### Releases
 
-Each deploy of `main` versions itself from the merged PR's title, with n9d0g/baseline's `version` and `release` actions: `feat` → minor; `fix`, `perf`, `refactor`, `build` → patch; `!` → major; anything else deploys without a new version. Once the deploy is live it tags `vX.Y.Z`, creates the GitHub Release with one line per commit, and bumps `package.json` on `main`. The [Releases page](https://github.com/n9d0g/fcc/releases) is the changelog (`CHANGELOG.md` and release-please are gone; versions continue from v3.34.0). `dev` deploys never release.
+Each deploy of `main` versions itself from the commits the promotion brings (the squashed PR titles on `dev`; the biggest bump wins), with n9d0g/baseline's `version` and `release` actions: `feat` → minor; `fix`, `perf`, `refactor`, `build` → patch; `!` → major; anything else deploys without a new version. Once the deploy is live it tags `vX.Y.Z`, creates the GitHub Release with one line per commit, and bumps `package.json` on `main`. The [Releases page](https://github.com/n9d0g/fcc/releases) is the changelog (`CHANGELOG.md` and release-please are gone; versions continue from v3.34.0). `dev` deploys never release.
 
 PR titles are [Conventional Commits](https://www.conventionalcommits.org/) with a gitmoji shortcode, e.g. `feat(web): :sparkles: …` or `fix(cms): :bug: …`.
 
@@ -133,7 +137,7 @@ Set the `SANITY_AUTH_TOKEN` repository secret to a Sanity API token with **Deplo
 ## Contributing
 
 1. Branch from `dev`, make changes, then run `pnpm check`, `pnpm test` and `pnpm build`. A pre-commit hook runs `vp check --fix` on staged files.
-2. Open a pull request against `dev`, titled as a conventional commit with a gitmoji shortcode. It's squash-merged; the change reaches production through a `dev` → `main` PR.
+2. Open a pull request against `dev`, titled as a conventional commit with a gitmoji shortcode. It's squash-merged; the change reaches production through the next `dev` → `main` promotion PR (merge commit).
 
 ## Tech stack
 
