@@ -1,9 +1,8 @@
 name: CI
 
-# Lint, type checks and unit tests. The Playwright suite runs in e2e.yml.
 on:
   pull_request:
-    branches: [main, dev]
+    branches: [dev, main]
 
 # A new push to the same pull request cancels the older run.
 concurrency:
@@ -14,32 +13,16 @@ permissions:
   contents: read
 
 jobs:
+  # check, test and the Playwright suite (n9d0g/baseline), then record the
+  # tested tree so the deploy can skip them.
   check:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    env:
-      # SvelteKit requires these at import time. Unit tests never reach
+    uses: n9d0g/baseline/.github/workflows/ci.yml@main
+    with:
+      e2e: true
+      e2e-browsers: chromium firefox webkit
+      # SvelteKit requires these at import time. Nothing in CI reaches
       # Supabase, so placeholders do (and fork PRs get no secrets anyway).
-      PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
-      PUBLIC_SUPABASE_ANON_KEY: ci-placeholder
-      WRANGLER_SEND_METRICS: 'false'
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
-      - name: Setup Vite+
-        uses: voidzero-dev/setup-vp@v1.22.0
-        with:
-          node-version-file: .node-version
-          cache: true
-
-      # Format and lint
-      - name: Lint
-        run: vp check
-
-      # svelte-check for the site, tsc for the CMS
-      - name: Type check
-        run: vp run check
-
-      - name: Unit tests
-        run: vp test run
+      env: |
+        PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
+        PUBLIC_SUPABASE_ANON_KEY=ci-placeholder
+        WRANGLER_SEND_METRICS=false
