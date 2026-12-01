@@ -2,12 +2,12 @@
 
 Official website and content tooling for [Freedom in Christ Church](https://fcccanada.ca) in Mississauga, ON. The site is a [SvelteKit](https://kit.svelte.dev/) app at the repo root; [Sanity Studio](https://sanity.io/) lives in `apps/cms`.
 
-Managed with [pnpm](https://pnpm.io/) workspaces. Releases on `main` are handled by [release-please](https://github.com/googleapis/release-please).
+Managed with [pnpm](https://pnpm.io/) workspaces. The [GitHub Releases page](https://github.com/n9d0g/fcc/releases) is the changelog.
 
 ## Prerequisites
 
 - [Node.js](https://nodejs.org/) v26 (see `.node-version`)
-- [pnpm](https://pnpm.io/) v12 (see `packageManager` in `package.json`)
+- [pnpm](https://pnpm.io/) v12 (see `devEngines.packageManager` in `package.json`)
 
 The [Vite+](https://viteplus.dev) global CLI, fnm and mise pick up `.node-version` automatically (nvm only reads `.nvmrc`, so run `nvm use 26` there).
 
@@ -90,7 +90,7 @@ Branches map to Workers environments:
 
 Before the first production deploy with custom domains, remove legacy Vercel DNS for the apex, `www`, and `*` wildcard (see cutover checklist below). Set Worker secrets on `fcc-prod` (`wrangler secret put …` without `--env`). Add a Cloudflare **Redirect Rule** so `www.fcccanada.ca` permanently redirects to `https://fcccanada.ca` with path and query preserved.
 
-Pushes to `main` and `dev` run [`.github/workflows/deploy-web.yml`](.github/workflows/deploy-web.yml). CMS-only changes under `apps/cms/` do not trigger a web deploy.
+Pushes to `main` and `dev` run [`.github/workflows/deploy-web.yml`](.github/workflows/deploy-web.yml), CMS-only changes too, so every merged PR gets its version.
 
 ### Production DNS cutover (before merging to `main`)
 
@@ -107,15 +107,14 @@ Delete in Cloudflare DNS: apex `A` (`76.76.21.21`), both `www` `A` records, both
 
 1. Add `fcccanada.ca` (and subdomains) to Cloudflare DNS.
 2. Set Worker secrets per environment (see above).
-3. In GitHub → Settings → Actions → General, enable **Allow GitHub Actions to create and approve pull requests** for release-please.
-4. Add auth redirect URLs in Supabase, and every hostname (plus `localhost`) to the Turnstile widget. Supabase checks its token on signup, login and resending the code, and the contact form checks it with `TURNSTILE_SECRET_KEY`, so a hostname missing from the widget can't sign in or send a message.
-5. After cutover, remove domains from Vercel and disconnect Vercel Git integration.
+3. Add auth redirect URLs in Supabase, and every hostname (plus `localhost`) to the Turnstile widget. Supabase checks its token on signup, login and resending the code, and the contact form checks it with `TURNSTILE_SECRET_KEY`, so a hostname missing from the widget can't sign in or send a message.
+4. After cutover, remove domains from Vercel and disconnect Vercel Git integration.
 
 ## Releases
 
-On pushes to `main`, release-please opens or updates a release PR. Merging it bumps the repo version in root `package.json`, updates root `CHANGELOG.md`, and creates a GitHub release with a tag like `v3.24.1`. CMS changes are included in that single version and changelog.
+Each deploy of `main` versions itself from the merged PR's title, with n9d0g/baseline's `version` and `release` actions: `feat` → minor; `fix`, `perf`, `refactor`, `build` → patch; `!` → major; anything else deploys without a new version. Once the deploy is live it tags `vX.Y.Z`, creates the GitHub Release with one line per commit, and bumps `package.json` on `main`. The [Releases page](https://github.com/n9d0g/fcc/releases) is the changelog (`CHANGELOG.md` and release-please are gone; versions continue from v3.34.0). `dev` deploys never release.
 
-Use [Conventional Commits](https://www.conventionalcommits.org/) with scopes, e.g. `feat(web): …` or `fix(cms): …`.
+PR titles are [Conventional Commits](https://www.conventionalcommits.org/) with a gitmoji shortcode, e.g. `feat(web): :sparkles: …` or `fix(cms): :bug: …`.
 
 ## CMS deploys
 
