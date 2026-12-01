@@ -1,7 +1,7 @@
 ## Conventions
 
-- PR titles are conventional commits with a gitmoji shortcode (`feat: :sparkles: …`, `fix: :bug: …`, `chore: :wrench: …`). PRs are squash-merged, so the title becomes the commit the `main` deploy reads to choose the next version (see the README's "CI, deploys and releases").
-- Changes land on `dev` (dev.fcccanada.ca) first, then on `main` (fcccanada.ca). Merging to either deploys it. Renovate opens its PRs against `dev`.
+- PR titles are conventional commits with a gitmoji shortcode (`feat: :sparkles: …`, `fix: :bug: …`, `chore: :wrench: …`). PRs into `dev` are squash-merged, so the title becomes the commit the `main` deploy later reads to choose the next version (see the README's "Branches and merging").
+- Every change, Renovate's included, lands on `dev` (dev.fcccanada.ca) and reaches `main` (fcccanada.ca) only through a `dev` → `main` promotion PR, merged with a **merge commit** (never squashed: a squashed promotion leaves the branches' merge-base behind, so later promotions conflict). No paired PRs to both branches. Merging to either branch deploys it; promoting is the owner's call.
 - `pnpm-workspace.yaml` pins `vite-plus` and the `vite` alias together in its catalog; move them as one.
 - Secrets come from the 1Password Environment mounted as `.env` (ADR-0002). Never create `.dev.vars` or commit a value.
 - Never apply Supabase migrations, deploy the CMS or email worker by hand, or change a dashboard: see the "Leave alone" list in `docs/agents/monthly-check.md`.
