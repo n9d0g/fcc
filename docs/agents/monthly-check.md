@@ -17,7 +17,7 @@ Renovate opens its PRs against `dev` (`baseBranchPatterns` in `renovate.json`). 
 
 ## Fixes the run may make itself
 
-Open these as a PR to `dev` (and the matching PR to `main` for infra files such as workflows and `renovate.json`), with CI green before merging:
+Open these as a PR to `dev` (squash-merged, CI green first). They reach `main` with the next promotion, never through a PR of their own:
 
 - Bump `compatibility_date` in both `wrangler.jsonc` files together, then `vp run cf-typegen` to refresh `worker-configuration.d.ts`.
 - Bump pinned Actions versions (`actions/checkout`, `voidzero-dev/setup-vp`) consistently across `.github/workflows/`.
@@ -28,7 +28,7 @@ Open these as a PR to `dev` (and the matching PR to `main` for infra files such 
 
 Report these instead of acting:
 
-- Merging `dev` into `main` (the promotion PR deploys production).
+- Merging `dev` into `main` (the promotion PR deploys production; it's merged with a merge commit, never squashed).
 - Applying Supabase migrations, or changing anything in the Supabase, Cloudflare, Sanity or Resend dashboards.
 - `pnpm email:deploy`, `pnpm cms:deploy`, `wrangler deploy`, and `wrangler secret put`.
 - Anything under `supabase/scripts/` (run by hand only; `clear-songs.sql` deletes data).
