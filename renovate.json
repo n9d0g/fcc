@@ -1,12 +1,15 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"extends": ["github>n9d0g/renovate-config"],
+	"extends": ["github>n9d0g/baseline"],
 	"baseBranchPatterns": ["dev"],
 	"packageRules": [
 		{
-			"description": "pnpm-workspace.yaml aliases vite to vite-plus-core at the same version as vite-plus, so a major moves both in one PR.",
-			"matchPackageNames": ["vite-plus", "@voidzero-dev/vite-plus-core"],
-			"matchUpdateTypes": ["major"],
+			"description": "vite-plus pins its own core (the vite alias in the pnpm-workspace.yaml catalog), so they and the setup action move together, whatever the version numbers say.",
+			"matchPackageNames": [
+				"vite-plus",
+				"@voidzero-dev/vite-plus-core",
+				"voidzero-dev/setup-vp"
+			],
 			"groupName": "vite-plus",
 			"groupSlug": "vite-plus"
 		}
