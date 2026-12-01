@@ -40,8 +40,8 @@
 		"@better-svelte-email/server": "^2.3.0",
 		"@iconify/svelte": "^5.2.3",
 		"@sanity/client": "^8.14.1",
-		"@sentry/cloudflare": "^11.10.0",
-		"@sentry/sveltekit": "^11.10.0",
+		"@sentry/cloudflare": "^11.21.0",
+		"@sentry/sveltekit": "^11.21.0",
 		"@supabase/ssr": "^0.12.7",
 		"@supabase/supabase-js": "^2.118.0",
 		"@sveltejs/adapter-cloudflare": "^8.0.2",
@@ -68,5 +68,11 @@
 		"vite-plus": "catalog:",
 		"wrangler": "^4.156.0"
 	},
-	"packageManager": "pnpm@12.18.0"
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "12.18.0",
+			"onFail": "download"
+		}
+	}
 }
