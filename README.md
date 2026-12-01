@@ -4,14 +4,16 @@ Official website and content tooling for [Freedom in Christ Church](https://fccc
 
 Managed with [pnpm](https://pnpm.io/) workspaces. The [GitHub Releases page](https://github.com/n9d0g/fcc/releases) is the changelog.
 
-## Prerequisites
+## Setup
+
+You need:
 
 - [Node.js](https://nodejs.org/) v26 (see `.node-version`)
 - [pnpm](https://pnpm.io/) v12 (see `devEngines.packageManager` in `package.json`)
 
 The [Vite+](https://viteplus.dev) global CLI, fnm and mise pick up `.node-version` automatically (nvm only reads `.nvmrc`, so run `nvm use 26` there).
 
-## Getting started
+Then:
 
 ```bash
 git clone https://github.com/n9d0g/fcc.git
@@ -44,7 +46,7 @@ The dev server runs over HTTPS on port 443 and is meant to be opened at **https:
 
 If the cert files are missing, Vite falls back to plain HTTP. Port 443 needs no `sudo` on macOS; on Linux, binding to it requires extra privileges.
 
-## Scripts
+## Everyday commands
 
 | Command                              | Description                                   |
 | ------------------------------------ | --------------------------------------------- |
@@ -79,7 +81,13 @@ wrangler secret put CRON_SECRET
 # repeat with --env qa for the QA environment
 ```
 
-## Deploying (Cloudflare Workers)
+## CI, deploys and releases
+
+### CI
+
+Every pull request to `dev` or `main` runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml), which calls [n9d0g/baseline](https://github.com/n9d0g/baseline)'s shared workflow: `pnpm check`, `pnpm test`, then `pnpm test:e2e` on chromium, firefox and webkit. It uses placeholder Supabase settings and no secrets. The deploy after a merge skips check and test when CI already passed on exactly that code.
+
+### Deploys (Cloudflare Workers)
 
 Branches map to Workers environments:
 
@@ -92,31 +100,31 @@ Before the first production deploy with custom domains, remove legacy Vercel DNS
 
 Pushes to `main` and `dev` run [`.github/workflows/deploy-web.yml`](.github/workflows/deploy-web.yml), CMS-only changes too, so every merged PR gets its version.
 
-### Production DNS cutover (before merging to `main`)
+#### Production DNS cutover (before merging to `main`)
 
 Delete in Cloudflare DNS: apex `A` (`76.76.21.21`), both `www` `A` records, both `*` wildcard `A` records, and `_domainconnect` → Vercel. Keep `crm`, `dev` (QA Worker), MX/TXT (mail and Resend), and CAA. Merge `dev` → `main` immediately after so Wrangler can attach `fcccanada.ca` and `www.fcccanada.ca`.
 
-### GitHub secrets
+#### GitHub secrets
 
 - `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`
 - `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`, `PUBLIC_TURNSTILE_SITE_KEY`
 - `DISCORD_WEBHOOK_URL` (optional deploy notifications)
 - `SANITY_AUTH_TOKEN` (CMS Studio deploys on `main`)
 
-### Dashboard setup
+#### Dashboard setup
 
 1. Add `fcccanada.ca` (and subdomains) to Cloudflare DNS.
 2. Set Worker secrets per environment (see above).
 3. Add auth redirect URLs in Supabase, and every hostname (plus `localhost`) to the Turnstile widget. Supabase checks its token on signup, login and resending the code, and the contact form checks it with `TURNSTILE_SECRET_KEY`, so a hostname missing from the widget can't sign in or send a message.
 4. After cutover, remove domains from Vercel and disconnect Vercel Git integration.
 
-## Releases
+### Releases
 
 Each deploy of `main` versions itself from the merged PR's title, with n9d0g/baseline's `version` and `release` actions: `feat` → minor; `fix`, `perf`, `refactor`, `build` → patch; `!` → major; anything else deploys without a new version. Once the deploy is live it tags `vX.Y.Z`, creates the GitHub Release with one line per commit, and bumps `package.json` on `main`. The [Releases page](https://github.com/n9d0g/fcc/releases) is the changelog (`CHANGELOG.md` and release-please are gone; versions continue from v3.34.0). `dev` deploys never release.
 
 PR titles are [Conventional Commits](https://www.conventionalcommits.org/) with a gitmoji shortcode, e.g. `feat(web): :sparkles: …` or `fix(cms): :bug: …`.
 
-## CMS deploys
+### CMS deploys
 
 Pushes to `main` that change `apps/cms/**` run the **Deploy CMS to Sanity** workflow and publish Studio to [fcc.sanity.studio](https://fcc.sanity.studio). You can also trigger a deploy manually from the Actions tab.
 
@@ -124,8 +132,8 @@ Set the `SANITY_AUTH_TOKEN` repository secret to a Sanity API token with **Deplo
 
 ## Contributing
 
-1. Branch from `dev`, make changes, then `pnpm build`, `pnpm lint`, and `pnpm format`. A pre-commit hook runs `vp check --fix` on staged files.
-2. Open a pull request against `dev`.
+1. Branch from `dev`, make changes, then run `pnpm check`, `pnpm test` and `pnpm build`. A pre-commit hook runs `vp check --fix` on staged files.
+2. Open a pull request against `dev`, titled as a conventional commit with a gitmoji shortcode. It's squash-merged; the change reaches production through a `dev` → `main` PR.
 
 ## Tech stack
 
