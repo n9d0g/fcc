@@ -13,7 +13,7 @@ export type PageEntry = {
 	priority?: number
 }
 
-export type Crumb = { label: string; href: string }
+type Crumb = { label: string; href: string }
 
 /** A page's entry resolved for rendering, as `page.data.pageMeta`. */
 export type PageMeta = {
