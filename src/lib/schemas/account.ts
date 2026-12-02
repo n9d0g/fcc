@@ -20,7 +20,7 @@ const DISPLAY_NAME_CHARS = /^[\p{L}\p{M} '’.-]+$/u
 const LOOKS_LIKE_DOMAIN = /\.\p{L}{2,}/u
 
 /** True when a (trimmed) name only uses the characters names may use. */
-export const isAllowedDisplayName = (name: string) =>
+const isAllowedDisplayName = (name: string) =>
 	DISPLAY_NAME_CHARS.test(name) &&
 	/\p{L}/u.test(name) &&
 	!LOOKS_LIKE_DOMAIN.test(name)
