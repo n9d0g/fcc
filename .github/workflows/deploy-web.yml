@@ -15,7 +15,8 @@ env:
   SITE_NAME: ${{ github.ref_name == 'main' && 'fcccanada.ca' || 'dev.fcccanada.ca' }}
   DEPLOY_URL: ${{ github.ref_name == 'main' && 'https://fcccanada.ca' || 'https://dev.fcccanada.ca' }}
   # The Wrangler environment: production is the top level, dev deploys to qa.
-  WRANGLER_ENV: ${{ github.ref_name == 'main' && '' || 'qa' }}
+  # '' must come last: `main && '' || 'qa'` is always 'qa', since '' is falsy.
+  WRANGLER_ENV: ${{ github.ref_name != 'main' && 'qa' || '' }}
 
 jobs:
   deploy:
