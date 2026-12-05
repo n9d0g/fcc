@@ -114,6 +114,8 @@ Delete in Cloudflare DNS: apex `A` (`76.76.21.21`), both `www` `A` records, both
 - `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`, `PUBLIC_TURNSTILE_SITE_KEY`
 - `DISCORD_WEBHOOK_URL` (optional deploy notifications)
 - `SANITY_AUTH_TOKEN` (CMS Studio deploys on `main`)
+- `CRON_SECRET` (the daily prayer reminders workflow; the same value as the Worker secret)
+- `PUBLIC_SENTRY_DSN` and `SENTRY_AUTH_TOKEN`, with the `SENTRY_ORG` and `SENTRY_PROJECT` repository variables (optional: error reporting and source map uploads)
 
 #### Dashboard setup
 

@@ -13,7 +13,7 @@ const INBOXES = {
 	contact: church.email,
 }
 
-export type Recipient =
+type Recipient =
 	| 'superusers'
 	| 'worshipLeaders'
 	| { inbox: keyof typeof INBOXES }

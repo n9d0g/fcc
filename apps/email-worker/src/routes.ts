@@ -5,7 +5,7 @@
 // @fcccanada.ca address, or the message will loop back here.
 
 /** Address before the @ (lowercase) → where to forward it. */
-export const ROUTES: Record<string, string[]> = {
+const ROUTES: Record<string, string[]> = {
 	hello: ['nate@njil.dev'],
 }
 
