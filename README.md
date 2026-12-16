@@ -104,6 +104,8 @@ Before the first production deploy with custom domains, remove legacy Vercel DNS
 
 Pushes to `main` and `dev` run [`.github/workflows/deploy-web.yml`](.github/workflows/deploy-web.yml), CMS-only changes too, so every merged PR gets its version.
 
+`fcc-prod` also sends the prayer reminders every day at 13:00 UTC, from a Cron Trigger in [`wrangler.jsonc`](wrangler.jsonc). SvelteKit can't handle one itself, so the Worker starts in [`src/worker/index.js`](src/worker/index.js), which wraps the built site. `fcc-qa` has no cron. To try it locally, run `pnpm build`, then `pnpm exec wrangler dev --test-scheduled`, and open `/__scheduled`: with a real `.env` it emails real people.
+
 #### Production DNS cutover (before merging to `main`)
 
 Delete in Cloudflare DNS: apex `A` (`76.76.21.21`), both `www` `A` records, both `*` wildcard `A` records, and `_domainconnect` → Vercel. Keep `crm`, `dev` (QA Worker), MX/TXT (mail and Resend), and CAA. Merge `dev` → `main` immediately after so Wrangler can attach `fcccanada.ca` and `www.fcccanada.ca`.
@@ -114,7 +116,7 @@ Delete in Cloudflare DNS: apex `A` (`76.76.21.21`), both `www` `A` records, both
 - `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`, `PUBLIC_TURNSTILE_SITE_KEY`
 - `DISCORD_WEBHOOK_URL` (optional deploy notifications)
 - `SANITY_AUTH_TOKEN` (CMS Studio deploys on `main`)
-- `CRON_SECRET` (the daily prayer reminders workflow; the same value as the Worker secret)
+- `CRON_SECRET` (the backup prayer reminders workflow; the same value as the Worker secret)
 - `PUBLIC_SENTRY_DSN` and `SENTRY_AUTH_TOKEN`, with the `SENTRY_ORG` and `SENTRY_PROJECT` repository variables (optional: error reporting and source map uploads)
 
 #### Dashboard setup

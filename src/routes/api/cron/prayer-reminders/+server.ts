@@ -3,7 +3,8 @@ import { hasBearer } from '#lib/server/bearer.js'
 import { sendPrayerReminders } from '#lib/server/prayer-reminders.js'
 import { json } from '@sveltejs/kit'
 
-// Called once a day by .github/workflows/prayer-reminders.yml with
+// Called once a day by the Worker's Cron Trigger (src/worker/cron.ts), and again
+// by .github/workflows/prayer-reminders.yml as a backup, with
 // "Authorization: Bearer <CRON_SECRET>". Safe to call again; nothing is sent twice.
 export const POST = async ({ request }) => {
 	if (!CRON_SECRET) {

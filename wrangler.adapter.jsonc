@@ -1,0 +1,13 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// Only for SvelteKit's adapter (vite.config.js): where to write the built
+	// site, which src/worker/index.js wraps. Deploys use wrangler.jsonc. Keep
+	// the compatibility settings and assets the same in both.
+	"main": ".svelte-kit/cloudflare/_worker.js",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": ["nodejs_compat"],
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".svelte-kit/cloudflare",
+	},
+}

@@ -1,0 +1,10 @@
+{
+	"$schema": "https://unpkg.com/knip@6/schema.json",
+	"workspaces": {
+		".": {
+			"entry": ["src/env.ts"],
+			"ignoreDependencies": ["@sentry/cloudflare"]
+		},
+		"apps/*": {}
+	}
+}

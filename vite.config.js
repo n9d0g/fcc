@@ -162,7 +162,7 @@ export default defineConfig({
       autoUploadSourceMaps: !!process.env.SENTRY_AUTH_TOKEN,
     }),
     sveltekit({
-      adapter: adapter(),
+      adapter: adapter({ config: "wrangler.adapter.jsonc" }),
       version: {
         name: pkg.version,
       },
