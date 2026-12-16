@@ -3,6 +3,9 @@ name: Prayer meeting reminders
 # Emails devotional leaders 2 weeks before, 1 week before and on the day of
 # their prayer meeting. The site decides who is due and never sends a reminder
 # twice, so re-running this (or a delayed run) is safe.
+#
+# This is the backup: the site's own Cron Trigger (wrangler.jsonc) sends them on
+# time. GitHub starts this one anywhere from 2 to 22 hours late (#508).
 on:
   schedule:
     # 13:00 UTC = 9 AM Toronto in summer, 8 AM in winter
