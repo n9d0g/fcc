@@ -194,7 +194,7 @@ overrides:
   vite@*: npm:@voidzero-dev/vite-plus-core@8.3.8001
   js-yaml@<3.15.2: ^3.15.2
   smol-toml@<1.9.0: ^1.9.1
-  '@oclif/core>minimatch': ^11.0.1
+  '@oclif/core>minimatch': ^11.0.13
 
 importers:
 
