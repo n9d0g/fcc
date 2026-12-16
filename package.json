@@ -35,42 +35,42 @@
 		"unlighthouse:dev": "pnpm dlx unlighthouse --site dev.fcccanada.ca"
 	},
 	"dependencies": {
-		"@better-svelte-email/components": "^2.3.0",
-		"@better-svelte-email/server": "^2.3.0",
-		"@iconify/svelte": "^5.2.3",
-		"@sanity/client": "^8.14.1",
-		"@sentry/cloudflare": "^11.21.0",
-		"@sentry/sveltekit": "^11.21.0",
+		"@better-svelte-email/components": "^2.4.0",
+		"@better-svelte-email/server": "^2.4.0",
+		"@iconify/svelte": "^5.2.5",
+		"@sanity/client": "^8.18.0",
+		"@sentry/cloudflare": "^11.27.0",
+		"@sentry/sveltekit": "^11.27.0",
 		"@supabase/ssr": "^0.12.7",
-		"@supabase/supabase-js": "^2.118.0",
-		"@sveltejs/adapter-cloudflare": "^8.0.2",
-		"@sveltejs/kit": "^3.1.1",
-		"@sveltejs/vite-plugin-svelte": "^7.3.1",
+		"@supabase/supabase-js": "^2.120.0",
+		"@sveltejs/adapter-cloudflare": "^8.0.4",
+		"@sveltejs/kit": "^3.5.3",
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@tailwindcss/forms": "^0.5.11",
-		"@tailwindcss/vite": "^4.3.3",
+		"@tailwindcss/vite": "^4.3.5",
 		"date-fns": "^4.4.0",
-		"resend": "^6.37.0",
-		"svelte": "^5.57.3",
-		"svelte-check": "^4.7.7",
-		"tailwindcss": "^4.3.3",
+		"resend": "^6.45.0",
+		"svelte": "^5.61.0",
+		"svelte-check": "^4.8.0",
+		"tailwindcss": "^4.3.5",
 		"three": "^0.187.0",
 		"typescript": "^6.0.3",
 		"vite": "catalog:",
 		"zod": "^4.6.7"
 	},
 	"devDependencies": {
-		"@playwright/test": "^1.65.0",
-		"@skeletonlabs/skeleton": "^5.0.1",
-		"@skeletonlabs/skeleton-svelte": "^5.0.1",
-		"@types/node": "^26.6.6",
+		"@playwright/test": "^1.66.0",
+		"@skeletonlabs/skeleton": "^5.0.7",
+		"@skeletonlabs/skeleton-svelte": "^5.0.7",
+		"@types/node": "^26.6.12",
 		"@types/three": "^0.187.0",
 		"vite-plus": "catalog:",
-		"wrangler": "^4.156.0"
+		"wrangler": "^4.173.1"
 	},
 	"devEngines": {
 		"packageManager": {
 			"name": "pnpm",
-			"version": "12.18.0",
+			"version": "12.25.1",
 			"onFail": "download"
 		}
 	}
