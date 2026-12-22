@@ -1,5 +1,5 @@
 import { SITE_URL, church } from '#lib/config/seo.js'
-import { addDays, format, formatISO } from 'date-fns'
+import { format, formatISO, parseISO } from 'date-fns'
 
 export const CACHE_PRESETS = {
 	short: [600, 3600] as const,
@@ -8,14 +8,15 @@ export const CACHE_PRESETS = {
 }
 
 /**
- * Formats CMS date strings with +1 day offset for timezone alignment.
+ * Formats a CMS date (yyyy-MM-dd) as that calendar date in any timezone, so the
+ * server (UTC) and the browser agree. `new Date()` would read it as UTC midnight.
  */
 export const formatCmsDate = (
 	date: string,
 	pattern: string = 'MMMM do, yyyy'
 ): string => {
 	if (!date) return 'Date not available'
-	return format(addDays(new Date(date), 1), pattern)
+	return format(parseISO(date), pattern)
 }
 
 /**
