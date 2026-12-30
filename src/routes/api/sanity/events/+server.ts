@@ -3,13 +3,14 @@ import type { FccEvent } from '#lib/events.js'
 import { announceEvent } from '#lib/server/event-subscribers.js'
 import { hasBearer } from '#lib/server/bearer.js'
 import { json } from '@sveltejs/kit'
+import type { RequestHandler } from './$types'
 
 // Called by the "New event" Sanity webhook (sanity.io/manage → API →
 // Webhooks) when an event is created. It sends the event as JSON with an
 // "Authorization: Bearer <SANITY_WEBHOOK_SECRET>" header. Subscribers are
 // emailed about upcoming events only, and only once per event.
 
-export const POST = async ({ request }) => {
+export const POST: RequestHandler = async ({ request }) => {
 	if (!SANITY_WEBHOOK_SECRET) {
 		console.error('[sanity webhook] SANITY_WEBHOOK_SECRET is not set')
 		return json({ error: 'Not configured' }, { status: 500 })

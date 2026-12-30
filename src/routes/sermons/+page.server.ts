@@ -1,8 +1,9 @@
 import { sermons } from '#lib/server/content.js'
 import { setCacheHeaders, CACHE_PRESETS, sortByField } from '#lib/utils.js'
 import { error } from '@sveltejs/kit'
+import type { PageServerLoad } from './$types'
 
-export const load = async ({ setHeaders, url }) => {
+export const load: PageServerLoad = async ({ setHeaders, url }) => {
 	const data = await sermons()
 
 	// Cache sermons for 10 minutes, allow stale for 1 hour (bust=true to bypass)

@@ -1,7 +1,8 @@
 import { torontoToday } from '#lib/schemas/worship-availability.js'
 import { banner, optional } from '#lib/server/content.js'
+import type { LayoutServerLoad } from './$types'
 
-export const load = async ({ locals, cookies }) => {
+export const load: LayoutServerLoad = async ({ locals, cookies }) => {
 	const [viewer, current] = await Promise.all([
 		locals.viewer(),
 		// Only a banner whose start/end dates include today (Toronto time)

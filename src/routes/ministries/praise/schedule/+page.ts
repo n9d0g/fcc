@@ -1,8 +1,9 @@
 import type { ScheduleRow } from '#lib/schemas/worship-schedule.js'
+import type { PageLoad } from './$types'
 
 // Schedule and roster come from Supabase (+page.server.ts). Not cached, so
 // worship leaders' edits show up straight away.
-export const load = async ({ data }) => {
+export const load: PageLoad = async ({ data }) => {
 	return {
 		...data,
 		tHead: [

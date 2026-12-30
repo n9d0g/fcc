@@ -1,6 +1,7 @@
 import { gallery as pageGallery, optional } from '#lib/server/content.js'
+import type { PageServerLoad } from './$types'
 
-export const load = async ({ parent, url }) => {
+export const load: PageServerLoad = async ({ parent, url }) => {
 	const [gallery, { roles, isWorshipMember }] = await Promise.all([
 		optional(pageGallery(url.pathname), 'gallery'),
 		parent(),
