@@ -16,6 +16,11 @@ Sentry.init({
 		/^Load failed/, // Safari / WebKit
 		/^Failed to fetch/, // Chromium
 		/^NetworkError when attempting to fetch resource/, // Firefox
+		// picture-in-picture requests the browser makes on our videos and doesn't
+		// handle when refused (seen in DuckDuckGo on Mac); nothing here calls that
+		// API. The first message is generic, so it hides other aborted requests too
+		/^AbortError: The operation was aborted/,
+		/^InvalidStateError: The video element is not ready to enter the Picture-in-Picture mode/,
 	],
 })
 
