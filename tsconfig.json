@@ -4,5 +4,12 @@
 		"sourceMap": true,
 		"strict": true
 	},
-	"include": ["src", "vite.config.js", "playwright.config.ts", "tests"]
+	"contentMappers": [
+		{
+			"package": "@sveltejs/ts-content-mapper",
+			"include": ["src/**/*"]
+		}
+	],
+	"include": ["src", "vite.config.js", "playwright.config.ts", "tests"],
+	"exclude": ["src/worker/index.js"]
 }
