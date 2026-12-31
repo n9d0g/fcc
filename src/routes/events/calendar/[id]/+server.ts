@@ -1,10 +1,11 @@
 import { eventIcs } from '#lib/events.js'
 import { event as findEvent } from '#lib/server/content.js'
 import { error } from '@sveltejs/kit'
+import type { RequestHandler } from './$types'
 
 // .ics download for one event: the "Apple / other" button in emails and on
 // /events. Apple Calendar, Outlook desktop and most others open these.
-export const GET = async ({ params }) => {
+export const GET: RequestHandler = async ({ params }) => {
 	const event = await findEvent(params.id)
 	if (!event?.start) throw error(404, 'Event not found')
 

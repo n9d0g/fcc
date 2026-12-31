@@ -1,5 +1,6 @@
 import { SITE_URL } from '#lib/config/index.js'
 import { PAGES, type PageEntry, type PageId } from '#lib/config/pages.js'
+import type { RequestHandler } from './$types'
 
 // Indexed static pages from the registry; blog posts are added below
 const pages = Object.entries(PAGES as Record<PageId, PageEntry>)
@@ -9,7 +10,7 @@ const pages = Object.entries(PAGES as Record<PageId, PageEntry>)
 		priority: (entry.priority ?? 0.6).toFixed(1),
 	}))
 
-export const GET = async ({ locals }) => {
+export const GET: RequestHandler = async ({ locals }) => {
 	// Published blog posts; the static pages still go out if this fails
 	const { data: posts, error } = await locals.supabase
 		.from('blog_posts')

@@ -5,8 +5,9 @@ import {
 	sundaySchoolLinks,
 } from '#lib/server/content.js'
 import { updatedDataFiltered } from '#lib/utils.js'
+import type { PageServerLoad } from './$types'
 
-export const load = async ({ url }) => {
+export const load: PageServerLoad = async ({ url }) => {
 	const [data, links, photos] = await Promise.all([
 		sundayMinistries(),
 		optional(sundaySchoolLinks(), 'sundaySchoolLinks'),
