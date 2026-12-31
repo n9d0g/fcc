@@ -4,12 +4,12 @@ import { join } from 'node:path'
 import { defineConfig, devices } from '@playwright/test'
 
 /**
- * Playwright's Firefox reads the real Firefox app-data folder, which macOS 27
- * protects, so it exits with "Could not find profile folder". Pointing
- * CFFIXED_USER_HOME at a folder of its own lets it start. Upstream closed
- * https://github.com/microsoft/playwright/issues/42768 for 1.65, but 1.65.0
- * (Firefox 159) still fails on macOS 27.2 without this (#454). Try removing it
- * on each Playwright upgrade.
+ * Playwright's Firefox tries to create ~/Library/Application Support/Firefox at
+ * launch. macOS 27 denies that, so it exits with "Could not find profile
+ * folder". Pointing CFFIXED_USER_HOME at a folder of its own lets it start.
+ * Upstream closed https://github.com/microsoft/playwright/issues/42768 for 1.65,
+ * but 1.66.1 (Firefox 162.0.1) still fails on macOS 27.3 without this (#454).
+ * Try removing it on each Playwright upgrade.
  */
 const firefoxLaunchEnv = () => {
 	if (process.platform !== 'darwin') return undefined
