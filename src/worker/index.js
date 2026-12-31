@@ -1,4 +1,5 @@
-// @ts-nocheck: the built site isn't there when the types are checked.
+// @ts-nocheck: this imports the built site. tsconfig.json leaves the file out
+// too, or `pnpm check` would check the whole build output after a local build.
 //
 // The Worker's entry: the site SvelteKit builds, plus a Cron Trigger, which
 // SvelteKit has no hook for. wrangler.jsonc points here, and

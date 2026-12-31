@@ -10,5 +10,6 @@
 			"include": ["src/**/*"]
 		}
 	],
-	"include": ["src", "vite.config.js", "playwright.config.ts", "tests"]
+	"include": ["src", "vite.config.js", "playwright.config.ts", "tests"],
+	"exclude": ["src/worker/index.js"]
 }
