@@ -13,8 +13,8 @@
 		<span class="icon-chip mx-auto size-14 text-2xl">🌱</span>
 		<h2 class="h2 mt-6 mb-4">Coming soon</h2>
 		<p class="text-muted">
-			Details for this small group are being prepared. Check back soon or contact
-			the church office for more information.
+			Details for this small group are being prepared. Check back soon or
+			contact the church office for more information.
 		</p>
 		<a href="/contact" class="btn btn-primary mt-8">Contact us</a>
 	</div>

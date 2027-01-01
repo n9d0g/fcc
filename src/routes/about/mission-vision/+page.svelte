@@ -39,7 +39,7 @@
 		{
 			icon: 'lucide:users-round',
 			title: 'Small group-driven',
-			text: "Much of church life happens in small circles, in homes and on Zoom, where people study the Bible, pray and genuinely know each other.",
+			text: 'Much of church life happens in small circles, in homes and on Zoom, where people study the Bible, pray and genuinely know each other.',
 			verse:
 				"They devoted themselves to the apostles' teaching and to fellowship, to the breaking of bread and to prayer.",
 			reference: 'Acts 2:42',
@@ -58,14 +58,16 @@
 			icon: 'lucide:flame',
 			title: 'Holy Spirit-led',
 			text: "We depend on the Spirit's guidance and power, in prayer, in worship and in how we serve.",
-			verse: 'Since we live by the Spirit, let us keep in step with the Spirit.',
+			verse:
+				'Since we live by the Spirit, let us keep in step with the Spirit.',
 			reference: 'Galatians 5:25',
 		},
 		{
 			icon: 'lucide:link',
 			title: 'Strong relationships',
 			text: "We want to be a family, not an audience: people who know, encourage and care for one another through life's seasons.",
-			verse: 'By this everyone will know that you are my disciples, if you love one another.',
+			verse:
+				'By this everyone will know that you are my disciples, if you love one another.',
 			reference: 'John 13:35',
 		},
 		{
@@ -121,7 +123,9 @@
 		<p class="text-muted flex-1">{p.text}</p>
 		<blockquote class="border-l-2 border-secondary-300 pl-4 text-sm">
 			<p class="italic">“{p.verse}”</p>
-			<cite class="text-muted mt-1 block text-xs not-italic">{p.reference}</cite>
+			<cite class="text-muted mt-1 block text-xs not-italic">
+				{p.reference}
+			</cite>
 		</blockquote>
 	</li>
 {/snippet}
@@ -135,13 +139,17 @@
 	<div class="space-y-20 md:space-y-28">
 		<!-- The statements themselves -->
 		<div class="grid gap-6 md:grid-cols-2">
-			<div class="relative isolate overflow-hidden rounded-3xl bg-primary-800 p-8 md:p-12">
+			<div
+				class="relative isolate overflow-hidden rounded-3xl bg-primary-800 p-8 md:p-12"
+			>
 				<Icon
 					icon="lucide:target"
 					class="absolute -right-6 -bottom-6 -z-10 size-48 text-primary-700"
 				/>
 				<p class="eyebrow text-secondary-300">Our mission · Why we exist</p>
-				<p class="mt-5 font-display text-2xl leading-snug text-white md:text-3xl">
+				<p
+					class="mt-5 font-display text-2xl leading-snug text-white md:text-3xl"
+				>
 					{missionVision.mission}
 				</p>
 			</div>
@@ -165,8 +173,8 @@
 				<p class="eyebrow">Our mission, unpacked</p>
 				<h2 id="mission-unpacked" class="h2 mt-3">What we're here to do</h2>
 				<p class="lede mt-4">
-					Our mission is short, but every phrase matters. Here's what it means for
-					the way we live as a church.
+					Our mission is short, but every phrase matters. Here's what it means
+					for the way we live as a church.
 				</p>
 			</div>
 			<ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -205,7 +213,9 @@
 			</div>
 			<ul class="mt-10 grid gap-6 md:grid-cols-2">
 				{#each livingItOut as item (item.title)}
-					<li class="card group relative flex flex-col overflow-hidden sm:flex-row">
+					<li
+						class="card group relative flex flex-col overflow-hidden sm:flex-row"
+					>
 						<img
 							src={item.img}
 							alt={item.alt}
@@ -276,7 +286,10 @@
 				{church.address.city}, or online on Zoom. Come as you are.
 			</p>
 			<div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-				<a href="/contact" class="btn btn-lg bg-white text-primary-900 hover:bg-primary-50">
+				<a
+					href="/contact"
+					class="btn btn-lg bg-white text-primary-900 hover:bg-primary-50"
+				>
 					Plan your visit
 				</a>
 				<a

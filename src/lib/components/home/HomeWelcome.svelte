@@ -49,7 +49,8 @@
 					</a>
 					<p class="mt-2 text-sm text-muted">
 						Unit 3 is at the far end of the lot. Come in beside the
-						<span class="font-medium text-ink">Kalayaan Community Centre</span> sign.
+						<span class="font-medium text-ink">Kalayaan Community Centre</span>
+						sign.
 					</p>
 				</div>
 				<div class="rounded-2xl border border-line bg-paper p-5">

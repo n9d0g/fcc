@@ -19,7 +19,9 @@
 </script>
 
 <div class="card card-hover flex flex-col items-center p-8 text-center">
-	<div class="rounded-full bg-gradient-to-br from-secondary-200 to-tertiary-100 p-1.5">
+	<div
+		class="rounded-full bg-gradient-to-br from-secondary-200 to-tertiary-100 p-1.5"
+	>
 		<img
 			src={img}
 			alt={name}

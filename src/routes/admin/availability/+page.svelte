@@ -35,7 +35,9 @@
 				{/each}
 			</ul>
 		{:else}
-			<p class="text-muted">Everyone is available for the upcoming Sundays. 🎉</p>
+			<p class="text-muted">
+				Everyone is available for the upcoming Sundays. 🎉
+			</p>
 		{/if}
 	</section>
 </FccLayout>

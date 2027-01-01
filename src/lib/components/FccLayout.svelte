@@ -75,7 +75,9 @@
 		<div
 			class="absolute inset-0 -z-10 bg-gradient-to-t from-primary-950/90 via-primary-950/45 to-primary-950/10"
 		></div>
-		<div class="wrap flex min-h-[22rem] flex-col justify-end pt-24 pb-10 text-white md:min-h-[28rem] md:pb-14">
+		<div
+			class="wrap flex min-h-[22rem] flex-col justify-end pt-24 pb-10 text-white md:min-h-[28rem] md:pb-14"
+		>
 			<nav aria-label="Breadcrumb" class="text-white/90">
 				{@render crumbs()}
 			</nav>
@@ -94,7 +96,9 @@
 			<nav aria-label="Breadcrumb" class="text-muted">
 				{@render crumbs()}
 			</nav>
-			<h1 class="mt-4 max-w-3xl text-4xl font-semibold md:text-5xl">{heading}</h1>
+			<h1 class="mt-4 max-w-3xl text-4xl font-semibold md:text-5xl">
+				{heading}
+			</h1>
 			{#if intro}
 				<p class="lede mt-4 max-w-2xl">{intro}</p>
 			{/if}

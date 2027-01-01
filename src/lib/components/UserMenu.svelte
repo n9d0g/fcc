@@ -22,7 +22,9 @@
 	const initials = $derived(getInitials(displayName))
 	// Effective roles from the root layout: superusers hold every role
 	const isPrayerLeader = $derived(!!page.data.roles?.includes('prayer_leader'))
-	const isWorshipLeader = $derived(!!page.data.roles?.includes('worship_leader'))
+	const isWorshipLeader = $derived(
+		!!page.data.roles?.includes('worship_leader')
+	)
 
 	type MenuGroup = {
 		label?: string
@@ -34,7 +36,9 @@
 
 	const groups = $derived<MenuGroup[]>([
 		{
-			items: [{ href: '/account', label: 'Edit profile', icon: 'lucide:user-pen' }],
+			items: [
+				{ href: '/account', label: 'Edit profile', icon: 'lucide:user-pen' },
+			],
 		},
 		// Approved team members, worship leaders and superusers (from the root layout)
 		...(page.data.isWorshipMember
@@ -115,7 +119,11 @@
 								label: 'Worship requests',
 								icon: 'lucide:music',
 							},
-							{ href: '/admin/blog', label: 'Blog approvals', icon: 'lucide:file-check' },
+							{
+								href: '/admin/blog',
+								label: 'Blog approvals',
+								icon: 'lucide:file-check',
+							},
 							{
 								href: '/admin/users',
 								label: 'Users & roles',
@@ -128,7 +136,10 @@
 	])
 
 	function getInitials(name: string) {
-		const parts = name.trim().split(/[\s._-]+/).filter(Boolean)
+		const parts = name
+			.trim()
+			.split(/[\s._-]+/)
+			.filter(Boolean)
 		if (parts.length >= 2) {
 			return `${parts[0][0]}${parts[1][0]}`.toUpperCase()
 		}
@@ -218,11 +229,16 @@
 					{#if group.label}
 						<p
 							id="user-menu-{group.label}"
-							title={group.admin ? 'Only admins can see this section' : undefined}
+							title={
+								group.admin ? 'Only admins can see this section' : undefined
+							}
 							class="flex items-center gap-1.5 px-4 pt-2 pb-1 text-xs font-semibold tracking-wide text-muted uppercase"
 						>
 							{#if group.admin}
-								<Icon icon="lucide:shield-check" class="size-3.5 text-secondary-600" />
+								<Icon
+									icon="lucide:shield-check"
+									class="size-3.5 text-secondary-600"
+								/>
 							{/if}
 							{group.label}
 							{#if group.admin}
@@ -240,9 +256,17 @@
 							<Icon icon={item.icon} class="size-4 shrink-0 text-muted" />
 							{item.label}
 							{#if item.admin}
-								<span class="ml-auto" title="Only leaders and admins can see this">
-									<Icon icon="lucide:shield-check" class="size-3.5 text-secondary-600" />
-									<span class="sr-only">(only visible to leaders and admins)</span>
+								<span
+									class="ml-auto"
+									title="Only leaders and admins can see this"
+								>
+									<Icon
+										icon="lucide:shield-check"
+										class="size-3.5 text-secondary-600"
+									/>
+									<span class="sr-only">
+										(only visible to leaders and admins)
+									</span>
 								</span>
 							{/if}
 						</a>

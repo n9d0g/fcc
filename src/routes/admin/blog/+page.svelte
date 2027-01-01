@@ -11,10 +11,18 @@
 
 	let busyId = $state<string | null>(null)
 
-	const pendingAuthors = $derived(data.authors.filter((a) => a.status === 'pending'))
-	const reviewedAuthors = $derived(data.authors.filter((a) => a.status !== 'pending'))
-	const pendingPosts = $derived(data.posts.filter((p) => p.status === 'pending'))
-	const publishedPosts = $derived(data.posts.filter((p) => p.status === 'published'))
+	const pendingAuthors = $derived(
+		data.authors.filter((a) => a.status === 'pending')
+	)
+	const reviewedAuthors = $derived(
+		data.authors.filter((a) => a.status !== 'pending')
+	)
+	const pendingPosts = $derived(
+		data.posts.filter((p) => p.status === 'pending')
+	)
+	const publishedPosts = $derived(
+		data.posts.filter((p) => p.status === 'published')
+	)
 
 	const badge = {
 		pending: 'bg-warning-100 text-warning-800',
@@ -48,7 +56,11 @@
 		<div class="min-w-0 flex-1 space-y-1">
 			<div class="flex flex-wrap items-center gap-2">
 				<span class="font-semibold text-ink">{a.full_name}</span>
-				<span class="rounded-full px-2 py-0.5 text-xs font-medium capitalize {badge[a.status]}">
+				<span
+					class="rounded-full px-2 py-0.5 text-xs font-medium capitalize {badge[
+						a.status
+					]}"
+				>
 					{a.status}
 				</span>
 			</div>
@@ -62,13 +74,23 @@
 		</div>
 		<div class="flex shrink-0 gap-2">
 			{#if a.status !== 'approved'}
-				<form method="POST" action="?/approveAuthor" use:enhance={authorSubmit(a.id, a.full_name)}>
+				<form
+					method="POST"
+					action="?/approveAuthor"
+					use:enhance={authorSubmit(a.id, a.full_name)}
+				>
 					<input type="hidden" name="id" value={a.id} />
-					<button class="btn btn-sm btn-primary" disabled={busyId === a.id}>Approve</button>
+					<button class="btn btn-sm btn-primary" disabled={busyId === a.id}>
+						Approve
+					</button>
 				</form>
 			{/if}
 			{#if a.status !== 'rejected'}
-				<form method="POST" action="?/rejectAuthor" use:enhance={authorSubmit(a.id, a.full_name)}>
+				<form
+					method="POST"
+					action="?/rejectAuthor"
+					use:enhance={authorSubmit(a.id, a.full_name)}
+				>
 					<input type="hidden" name="id" value={a.id} />
 					<button class="btn btn-sm btn-outline" disabled={busyId === a.id}>
 						{a.status === 'approved' ? 'Revoke' : 'Decline'}
@@ -82,7 +104,9 @@
 {#snippet postCard(p: PageData['posts'][number])}
 	<li class="card flex flex-col gap-4 p-5">
 		<div class="space-y-1">
-			<a href="/blog/{p.slug}" class="font-semibold text-ink hover:underline">{p.title}</a>
+			<a href="/blog/{p.slug}" class="font-semibold text-ink hover:underline">
+				{p.title}
+			</a>
 			<p class="text-sm">By {p.author_name}</p>
 			<p class="text-muted line-clamp-2 text-sm">{postExcerpt(p)}</p>
 			<p class="text-muted text-xs">

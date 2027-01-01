@@ -64,7 +64,9 @@
 <FccLayout heading="Write for the Blog.">
 	<section class="mx-auto max-w-3xl">
 		{#if request?.status === 'approved'}
-			<div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+			<div
+				class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+			>
 				<p class="lede">Your posts</p>
 				<a href="/blog/write/new" class="btn btn-primary">
 					<Icon icon="lucide:plus" class="size-4" />
@@ -78,10 +80,17 @@
 						<li class="card flex flex-col gap-3 p-5 sm:flex-row sm:items-start">
 							<div class="min-w-0 flex-1 space-y-1">
 								<div class="flex flex-wrap items-center gap-2">
-									<a href="/blog/{post.slug}" class="font-semibold text-ink hover:underline">
+									<a
+										href="/blog/{post.slug}"
+										class="font-semibold text-ink hover:underline"
+									>
 										{post.title}
 									</a>
-									<span class="rounded-full px-2 py-0.5 text-xs font-medium {badge[post.status]}">
+									<span
+										class="rounded-full px-2 py-0.5 text-xs font-medium {badge[
+											post.status
+										]}"
+									>
 										{POST_STATUS_LABEL[post.status]}
 									</span>
 								</div>
@@ -98,7 +107,10 @@
 								{/if}
 							</div>
 							{#if post.status !== 'published'}
-								<a href="/blog/write/{post.id}" class="btn btn-sm btn-outline shrink-0">
+								<a
+									href="/blog/write/{post.id}"
+									class="btn btn-sm btn-outline shrink-0"
+								>
 									<Icon icon="lucide:pencil" class="size-4" />
 									Edit
 								</a>
@@ -112,14 +124,21 @@
 						<Icon icon="lucide:notebook-pen" class="size-6" />
 					</span>
 					<p class="text-lg">You haven't written anything yet.</p>
-					<a href="/blog/write/new" class="btn btn-primary">Write your first post</a>
+					<a href="/blog/write/new" class="btn btn-primary">
+						Write your first post
+					</a>
 				</div>
 			{/if}
 		{:else if request}
-			<div class="card flex flex-col items-center gap-6 p-8 text-center sm:p-12" role="status">
+			<div
+				class="card flex flex-col items-center gap-6 p-8 text-center sm:p-12"
+				role="status"
+			>
 				<span class="icon-chip size-14">
 					<Icon
-						icon={request.status === 'pending' ? 'lucide:hourglass' : 'lucide:mail'}
+						icon={
+							request.status === 'pending' ? 'lucide:hourglass' : 'lucide:mail'
+						}
 						class="size-6"
 					/>
 				</span>
@@ -144,9 +163,9 @@
 			</div>
 		{:else}
 			<p class="lede mb-8">
-				Share a testimony, a devotional or what God has been teaching you. Request
-				access below; once a leader approves it, you can start writing. Every
-				post is reviewed before it's published.
+				Share a testimony, a devotional or what God has been teaching you.
+				Request access below; once a leader approves it, you can start writing.
+				Every post is reviewed before it's published.
 			</p>
 
 			<form
@@ -202,7 +221,11 @@
 					</p>
 				{/if}
 
-				<button type="submit" class="btn btn-primary btn-lg sm:self-end" disabled={pending}>
+				<button
+					type="submit"
+					class="btn btn-primary btn-lg sm:self-end"
+					disabled={pending}
+				>
 					{pending ? 'Sending…' : 'Request access'}
 				</button>
 			</form>

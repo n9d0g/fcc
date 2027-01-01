@@ -7,9 +7,14 @@
 </script>
 
 <FccLayout heading={data.confirmed ? "You're subscribed." : 'Link expired.'}>
-	<div class="card mx-auto flex max-w-xl flex-col items-center gap-6 p-8 text-center sm:p-12">
+	<div
+		class="card mx-auto flex max-w-xl flex-col items-center gap-6 p-8 text-center sm:p-12"
+	>
 		<span class="icon-chip size-14">
-			<Icon icon={data.confirmed ? 'lucide:bell-ring' : 'lucide:link-2-off'} class="size-6" />
+			<Icon
+				icon={data.confirmed ? 'lucide:bell-ring' : 'lucide:link-2-off'}
+				class="size-6"
+			/>
 		</span>
 		<p class="max-w-md text-lg">
 			{data.confirmed

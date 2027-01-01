@@ -11,11 +11,14 @@
 	let query = $state('')
 	let busy = $state<string | null>(null)
 
-	const roleLabel = (value: string) => ROLES.find((r) => r.value === value)?.label ?? value
+	const roleLabel = (value: string) =>
+		ROLES.find((r) => r.value === value)?.label ?? value
 
 	const matches = $derived(
 		data.users.filter((u) =>
-			`${u.display_name ?? ''} ${u.email}`.toLowerCase().includes(query.trim().toLowerCase())
+			`${u.display_name ?? ''} ${u.email}`
+				.toLowerCase()
+				.includes(query.trim().toLowerCase())
 		)
 	)
 	// Leaders first, so the people who hold a role are easy to find
@@ -35,16 +38,22 @@
 						title: `${roleLabel(String(role))} ${grant ? 'granted' : 'removed'}`,
 					})
 				} else if (result.type === 'failure') {
-					toaster.error({ title: String(result.data?.message ?? 'Something went wrong.') })
+					toaster.error({
+						title: String(result.data?.message ?? 'Something went wrong.'),
+					})
 				}
 			}
 		}
 </script>
 
 {#snippet userRow(u: PageData['users'][number])}
-	<li class="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+	<li
+		class="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
+	>
 		<div class="min-w-0">
-			<p class="truncate font-medium text-ink">{u.display_name ?? u.email.split('@')[0]}</p>
+			<p class="truncate font-medium text-ink">
+				{u.display_name ?? u.email.split('@')[0]}
+			</p>
 			<p class="truncate text-sm text-muted">{u.email}</p>
 		</div>
 		<div class="flex flex-wrap gap-2">
@@ -74,19 +83,26 @@
 	<div class="space-y-10">
 		<section class="card space-y-3 p-5 sm:p-6">
 			<p class="text-sm text-muted">
-				Leaders get access to their part of the site on their next page load. Superusers already
-				have every role.
+				Leaders get access to their part of the site on their next page load.
+				Superusers already have every role.
 			</p>
 			<ul class="space-y-1 text-sm">
 				{#each ROLES as role (role.value)}
-					<li><span class="font-medium">{role.label}:</span> {role.description}</li>
+					<li>
+						<span class="font-medium">{role.label}:</span> {role.description}
+					</li>
 				{/each}
 			</ul>
 		</section>
 
 		<label class="label flex flex-col gap-1 text-sm">
 			<span>Search users</span>
-			<input class="input" type="search" placeholder="Name or email" bind:value={query} />
+			<input
+				class="input"
+				type="search"
+				placeholder="Name or email"
+				bind:value={query}
+			/>
 		</label>
 
 		<section aria-labelledby="leaders">
@@ -101,7 +117,9 @@
 		</section>
 
 		<section aria-labelledby="everyone-else">
-			<h2 id="everyone-else" class="h3 mb-4">Everyone else ({others.length})</h2>
+			<h2 id="everyone-else" class="h3 mb-4">
+				Everyone else ({others.length})
+			</h2>
 			{#if others.length}
 				<ul class="card divide-y divide-line">
 					{#each others as u (u.id)}{@render userRow(u)}{/each}

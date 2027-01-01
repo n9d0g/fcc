@@ -20,12 +20,14 @@
 	<Text class="m-0 text-base leading-6 text-slate-800">Hi there,</Text>
 	<Text class="m-0 mt-4 text-base leading-6 text-slate-800">
 		Thanks for creating an account with Freedom in Christ Church. Press the
-		button below to confirm your email. Your code will be filled in for you,
-		or you can enter it yourself:
+		button below to confirm your email. Your code will be filled in for you, or
+		you can enter it yourself:
 	</Text>
 
 	<Section class="mt-6 rounded-md bg-brand-light px-6 py-4 text-center">
-		<Text class="m-0 font-mono text-3xl font-bold tracking-[0.3em] text-brand-dark">
+		<Text
+			class="m-0 font-mono text-3xl font-bold tracking-[0.3em] text-brand-dark"
+		>
 			{TOKEN}
 		</Text>
 	</Section>

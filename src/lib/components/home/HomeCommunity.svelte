@@ -49,11 +49,14 @@
 				<p class="eyebrow">Life together</p>
 				<h2 class="h2 mt-3">Faith grows best in community.</h2>
 				<p class="lede mt-4">
-					From Sunday mornings to living rooms across the GTA, there's a place for
-					you to connect, serve and grow.
+					From Sunday mornings to living rooms across the GTA, there's a place
+					for you to connect, serve and grow.
 				</p>
 			</div>
-			<a href="/ministries" class="btn btn-outline shrink-0 self-start md:self-auto">
+			<a
+				href="/ministries"
+				class="btn btn-outline shrink-0 self-start md:self-auto"
+			>
 				All ministries
 				<Icon icon="lucide:arrow-right" class="size-4" />
 			</a>

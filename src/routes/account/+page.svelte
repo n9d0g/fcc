@@ -29,7 +29,9 @@
 			return async ({ result, update }) => {
 				busy = null
 				// Clear the password fields on success; keep other inputs as typed
-				await update({ reset: section === 'password' && result.type === 'success' })
+				await update({
+					reset: section === 'password' && result.type === 'success',
+				})
 				if (result.type === 'success' && result.data?.success) {
 					toaster.success({ title: String(result.data.success) })
 				}
@@ -89,12 +91,14 @@
 			class="card flex flex-col gap-5 p-5 sm:p-8"
 		>
 			<div class="flex items-center gap-3">
-				<span class="icon-chip"><Icon icon="lucide:user" class="size-5" /></span>
+				<span class="icon-chip">
+					<Icon icon="lucide:user" class="size-5" />
+				</span>
 				<h2 class="h4">Display name</h2>
 			</div>
 			<p class="text-muted text-sm">
-				Shown in your account menu, on your worship team request and as the author
-				of your blog posts.
+				Shown in your account menu, on your worship team request and as the
+				author of your blog posts.
 			</p>
 			<label class="label flex flex-col gap-2">
 				<span>Name</span>
@@ -109,7 +113,9 @@
 					aria-invalid={!!errorsFor('name').displayName}
 					required
 				/>
-				<span id="display-name-hint" class="text-sm text-muted">{DISPLAY_NAME_HINT}</span>
+				<span id="display-name-hint" class="text-sm text-muted">
+					{DISPLAY_NAME_HINT}
+				</span>
 				{@render error(errorsFor('name').displayName)}
 			</label>
 			{@render alert(messageFor('name'))}
@@ -126,7 +132,9 @@
 			class="card flex flex-col gap-5 p-5 sm:p-8"
 		>
 			<div class="flex items-center gap-3">
-				<span class="icon-chip"><Icon icon="lucide:mail" class="size-5" /></span>
+				<span class="icon-chip">
+					<Icon icon="lucide:mail" class="size-5" />
+				</span>
 				<h2 class="h4">Email address</h2>
 			</div>
 			<p class="text-muted text-sm">
@@ -136,7 +144,8 @@
 			</p>
 			{#if data.pendingEmail}
 				<p class="rounded-xl bg-warning-50 px-4 py-3 text-sm text-warning-800">
-					Waiting for you to confirm <span class="font-medium">{data.pendingEmail}</span>.
+					Waiting for you to confirm
+					<span class="font-medium">{data.pendingEmail}</span>.
 				</p>
 			{/if}
 			<label class="label flex flex-col gap-2">
@@ -166,11 +175,18 @@
 			class="card flex flex-col gap-5 p-5 sm:p-8"
 		>
 			<div class="flex items-center gap-3">
-				<span class="icon-chip"><Icon icon="lucide:key-round" class="size-5" /></span>
+				<span class="icon-chip">
+					<Icon icon="lucide:key-round" class="size-5" />
+				</span>
 				<h2 class="h4">Password</h2>
 			</div>
 			<!-- Lets password managers match the account -->
-			<input type="hidden" name="username" autocomplete="username" value={data.email} />
+			<input
+				type="hidden"
+				name="username"
+				autocomplete="username"
+				value={data.email}
+			/>
 			<label class="label flex flex-col gap-2">
 				<span>Current password</span>
 				<input
@@ -211,7 +227,10 @@
 			</label>
 			<Turnstile />
 			{@render alert(messageFor('password'))}
-			<button class="btn btn-primary sm:self-end" disabled={busy === 'password'}>
+			<button
+				class="btn btn-primary sm:self-end"
+				disabled={busy === 'password'}
+			>
 				{busy === 'password' ? 'Saving…' : 'Change password'}
 			</button>
 		</form>

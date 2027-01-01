@@ -42,7 +42,9 @@
 	inert={!open}
 >
 	<div class="flex h-full flex-col">
-		<header class="flex items-center justify-between border-b border-line px-5 py-4">
+		<header
+			class="flex items-center justify-between border-b border-line px-5 py-4"
+		>
 			<span class="font-display text-xl font-semibold">Menu</span>
 			<button
 				onclick={onclose}
@@ -67,7 +69,9 @@
 				>
 					<Icon
 						icon={option.icon}
-						class="size-5 {active ? 'text-secondary-200' : 'text-secondary-600'}"
+						class="size-5 {active
+							? 'text-secondary-200'
+							: 'text-secondary-600'}"
 					/>
 					{option.title}
 				</a>

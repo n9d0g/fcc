@@ -13,7 +13,9 @@
 	let mode = $state<AuthMode>(
 		page.url.searchParams.get('mode') === 'confirm' ? 'confirm' : 'login'
 	)
-	const email = $derived(form?.email ?? page.url.searchParams.get('email') ?? '')
+	const email = $derived(
+		form?.email ?? page.url.searchParams.get('email') ?? ''
+	)
 	// Prefilled from the email's "Confirm email" button (?token=123456)
 	const token = $derived(page.url.searchParams.get('token') ?? '')
 	// Set by pages that require login (e.g. the worship request review link)
@@ -40,25 +42,42 @@
 			<nav class="mb-8 flex flex-wrap gap-2 rounded-full bg-surface-100 p-1">
 				<button
 					type="button"
-					class="btn btn-sm flex-1 {mode === 'login' ? 'bg-white text-ink shadow-sm' : 'text-muted hover:text-ink'}"
+					class="btn btn-sm flex-1 {mode === 'login'
+						? 'bg-white text-ink shadow-sm'
+						: 'text-muted hover:text-ink'}"
 					aria-current={mode === 'login' ? 'page' : undefined}
 					onclick={() => (mode = 'login')}
 				>
 					Log in
 				</button>
-				<a href="/signup" class="btn btn-sm flex-1 text-muted hover:text-ink">Sign up</a>
+				<a href="/signup" class="btn btn-sm flex-1 text-muted hover:text-ink">
+					Sign up
+				</a>
 			</nav>
 
 			{#if errorMessage}
-				<p class="mb-4 rounded-xl border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700">{errorMessage}</p>
+				<p
+					class="mb-4 rounded-xl border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
+				>
+					{errorMessage}
+				</p>
 			{/if}
 
 			{#if form?.success}
-				<p class="mb-4 rounded-xl border border-success-200 bg-success-50 px-4 py-3 text-sm text-success-700">{form.success}</p>
+				<p
+					class="mb-4 rounded-xl border border-success-200 bg-success-50 px-4 py-3 text-sm text-success-700"
+				>
+					{form.success}
+				</p>
 			{/if}
 
 			{#if mode === 'login'}
-				<form method="POST" action="?/login" use:enhance class="flex flex-col gap-6">
+				<form
+					method="POST"
+					action="?/login"
+					use:enhance
+					class="flex flex-col gap-6"
+				>
 					<input type="hidden" name="redirectTo" value={redirectTo} />
 					<label class="label flex flex-col gap-2">
 						<span>Email</span>
@@ -92,7 +111,12 @@
 					New here? <a href="/signup" class="anchor">Create an account</a>
 				</p>
 			{:else}
-				<form method="POST" action="?/verifyOtp" use:enhance class="flex flex-col gap-6">
+				<form
+					method="POST"
+					action="?/verifyOtp"
+					use:enhance
+					class="flex flex-col gap-6"
+				>
 					<div class="space-y-1">
 						<h2 class="text-lg font-semibold">Confirm your email</h2>
 						<p class="text-muted text-sm">
@@ -126,7 +150,9 @@
 						/>
 					</label>
 
-					<button class="btn btn-primary btn-lg" type="submit">Confirm email</button>
+					<button class="btn btn-primary btn-lg" type="submit">
+						Confirm email
+					</button>
 				</form>
 
 				<form

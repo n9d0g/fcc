@@ -1,6 +1,7 @@
 <script lang="ts">
 	// Svelte 5 props
-	let { text, link, nav }: { text: string; link: string; nav: string } = $props()
+	let { text, link, nav }: { text: string; link: string; nav: string } =
+		$props()
 
 	// Derived state
 	let activeNav = $derived.by(() => {

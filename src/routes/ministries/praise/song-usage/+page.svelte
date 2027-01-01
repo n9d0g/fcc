@@ -26,7 +26,9 @@
 					if (result.type === 'success') {
 						toaster.success({ title: `Added ${result.data?.added ?? 'song'}` })
 					} else if (result.type === 'failure') {
-						toaster.error({ title: String(result.data?.message ?? 'Something went wrong.') })
+						toaster.error({
+							title: String(result.data?.message ?? 'Something went wrong.'),
+						})
 					}
 				}
 			}}
@@ -34,11 +36,21 @@
 		>
 			<label class="label flex flex-col gap-1 text-sm">
 				<span>Song name</span>
-				<input class="input" name="songName" maxlength={SONG_LIMITS.songName} required />
+				<input
+					class="input"
+					name="songName"
+					maxlength={SONG_LIMITS.songName}
+					required
+				/>
 			</label>
 			<label class="label flex flex-col gap-1 text-sm">
 				<span>Artist</span>
-				<input class="input" name="artist" maxlength={SONG_LIMITS.artist} placeholder="Optional" />
+				<input
+					class="input"
+					name="artist"
+					maxlength={SONG_LIMITS.artist}
+					placeholder="Optional"
+				/>
 			</label>
 			<label class="label flex flex-col gap-1 text-sm">
 				<span>Spotify link</span>
@@ -71,7 +83,9 @@
 						<tr>
 							<td>{song.song_name}</td>
 							<td>{song.artist}</td>
-							<td class="text-center font-semibold tabular-nums">{song.times_played}</td>
+							<td class="text-center font-semibold tabular-nums">
+								{song.times_played}
+							</td>
 							<td>
 								{#if song.spotify}
 									<a

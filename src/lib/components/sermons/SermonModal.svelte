@@ -4,7 +4,8 @@
 	import Icon from '@iconify/svelte'
 
 	// Svelte 5 props
-	let { data, onclose }: { data: SermonModalData; onclose: () => void } = $props()
+	let { data, onclose }: { data: SermonModalData; onclose: () => void } =
+		$props()
 
 	// Derived values
 	const youtubeId = $derived(getYoutubeId(data.youtube))
@@ -19,7 +20,11 @@
 >
 	<header class="flex items-start justify-between">
 		<h2 class="h3">{data.title}</h2>
-		<button onclick={onclose} class="btn-icon -mt-1 -mr-1 text-muted hover:bg-surface-100 hover:text-ink" aria-label="Close modal">
+		<button
+			onclick={onclose}
+			class="btn-icon -mt-1 -mr-1 text-muted hover:bg-surface-100 hover:text-ink"
+			aria-label="Close modal"
+		>
 			<Icon icon="lucide:x" class="h-5 w-5" />
 		</button>
 	</header>
@@ -44,7 +49,15 @@
 			class="aspect-video w-full"
 			src="https://www.youtube-nocookie.com/embed/{youtubeId}?autoplay=1&rel=0"
 			title={data.title}
-			allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+			allow="
+				accelerometer;
+				autoplay;
+				clipboard-write;
+				encrypted-media;
+				gyroscope;
+				picture-in-picture;
+				web-share;
+			"
 			referrerpolicy="strict-origin-when-cross-origin"
 			allowfullscreen
 		></iframe>

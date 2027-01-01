@@ -56,7 +56,9 @@
 <FccLayout heading="Join the Worship Team.">
 	<section class="mx-auto max-w-2xl">
 		{#if !data.signedIn}
-			<div class="card flex flex-col items-center gap-6 p-8 text-center sm:p-12">
+			<div
+				class="card flex flex-col items-center gap-6 p-8 text-center sm:p-12"
+			>
 				<span class="icon-chip size-14">
 					<Icon icon="lucide:log-in" class="size-6" />
 				</span>

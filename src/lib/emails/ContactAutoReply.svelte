@@ -1,5 +1,11 @@
 <script lang="ts">
-	import { Button, Hr, Link, Section, Text } from '@better-svelte-email/components'
+	import {
+		Button,
+		Hr,
+		Link,
+		Section,
+		Text,
+	} from '@better-svelte-email/components'
 	import { links } from '#lib/config/links.js'
 	import EmailLayout from './EmailLayout.svelte'
 
@@ -39,20 +45,33 @@
 
 	<Hr class="my-6 border-slate-200" />
 
-	<Text class="m-0 text-xs font-semibold tracking-wide text-slate-500 uppercase">
+	<Text
+		class="m-0 text-xs font-semibold tracking-wide text-slate-500 uppercase"
+	>
 		Find us
 	</Text>
-	<Link href={links.googleMaps} class="text-sm leading-6 text-slate-800 underline">
+	<Link
+		href={links.googleMaps}
+		class="text-sm leading-6 text-slate-800 underline"
+	>
 		5225 Orbitor Dr, Mississauga, ON L4W 4Y8
 	</Link>
 	<Text class="m-0 mt-3 text-sm leading-6 text-slate-600">
-		<Link href={`${SITE}/sermons`} class="text-brand-dark underline">Sermons</Link>
+		<Link href={`${SITE}/sermons`} class="text-brand-dark underline">
+			Sermons
+		</Link>
 		&nbsp;·&nbsp;
-		<Link href={`${SITE}/events`} class="text-brand-dark underline">Events</Link>
+		<Link href={`${SITE}/events`} class="text-brand-dark underline">
+			Events
+		</Link>
 		&nbsp;·&nbsp;
-		<Link href={links.socials.youtube} class="text-brand-dark underline">YouTube</Link>
+		<Link href={links.socials.youtube} class="text-brand-dark underline">
+			YouTube
+		</Link>
 		&nbsp;·&nbsp;
-		<Link href={links.socials.ig} class="text-brand-dark underline">Instagram</Link>
+		<Link href={links.socials.ig} class="text-brand-dark underline">
+			Instagram
+		</Link>
 	</Text>
 
 	<Text class="m-0 mt-6 text-base leading-6 text-slate-800">

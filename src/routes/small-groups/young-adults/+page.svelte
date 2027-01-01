@@ -30,9 +30,7 @@
 	<div class="card mb-10 p-6">
 		<div class="flex flex-wrap items-center gap-4">
 			<div class="flex items-center gap-3">
-				<span
-					class="icon-chip"
-				>
+				<span class="icon-chip">
 					<Icon icon="fa6-brands:instagram" class="h-5 w-5" />
 				</span>
 				<div>
@@ -56,11 +54,7 @@
 	<div class="mb-12 grid grid-cols-1 gap-5 md:grid-cols-2">
 		<div class="card p-6">
 			<div class="mb-4 flex items-center gap-3">
-				<span
-					class="icon-chip"
-				>
-					👥
-				</span>
+				<span class="icon-chip">👥</span>
 				<h3 class="h4">Who We Are</h3>
 			</div>
 			<div class="flex flex-col gap-1 text-muted">
@@ -71,9 +65,7 @@
 
 		<div class="card p-6">
 			<div class="mb-4 flex items-center gap-3">
-				<span
-					class="icon-chip"
-				>
+				<span class="icon-chip">
 					<Icon icon="fa6-brands:whatsapp" class="h-5 w-5" />
 				</span>
 				<h3 class="h4">WhatsApp Group</h3>
@@ -104,7 +96,8 @@
 			>
 				Instagram (@fyi.fcc)
 			</a>
-			for the latest updates, or reach out to Bro. Ymuz to join our WhatsApp group.
+			for the latest updates, or reach out to Bro. Ymuz to join our WhatsApp
+			group.
 		</p>
 	</div>
 

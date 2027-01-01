@@ -80,7 +80,8 @@
 			<p class="text-muted text-sm">
 				Requested {format(new Date(request.created_at), 'MMM d, yyyy h:mm a')}
 				{#if request.reviewed_at}
-					· Reviewed {format(new Date(request.reviewed_at), 'MMM d, yyyy h:mm a')}
+					· Reviewed
+					{format(new Date(request.reviewed_at), 'MMM d, yyyy h:mm a')}
 				{/if}
 			</p>
 
@@ -116,7 +117,10 @@
 			</div>
 		</div>
 
-		<a href="/admin/worship-requests" class="anchor inline-flex items-center gap-1">
+		<a
+			href="/admin/worship-requests"
+			class="anchor inline-flex items-center gap-1"
+		>
 			<Icon icon="lucide:arrow-left" class="size-4" />
 			All requests
 		</a>

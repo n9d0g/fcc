@@ -56,7 +56,9 @@
 						{card.title}
 					</h2>
 					{#if card.description}
-						<p class="mt-2 text-sm {card.image ? 'text-white/80' : 'text-muted'}">
+						<p
+							class="mt-2 text-sm {card.image ? 'text-white/80' : 'text-muted'}"
+						>
 							{card.description}
 						</p>
 					{/if}
@@ -67,7 +69,9 @@
 						: 'bg-primary-50 text-primary-700 group-hover:bg-primary-700 group-hover:text-white'}"
 				>
 					<Icon
-						icon={card.external ? 'lucide:arrow-up-right' : 'lucide:arrow-right'}
+						icon={
+							card.external ? 'lucide:arrow-up-right' : 'lucide:arrow-right'
+						}
 						class="size-4"
 					/>
 				</span>

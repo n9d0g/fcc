@@ -1,5 +1,11 @@
 <script lang="ts">
-	import { Button, Hr, Link, Section, Text } from '@better-svelte-email/components'
+	import {
+		Button,
+		Hr,
+		Link,
+		Section,
+		Text,
+	} from '@better-svelte-email/components'
 	import EmailLayout from './EmailLayout.svelte'
 
 	let {
@@ -25,31 +31,43 @@
 	preview={`${fullName} updated their Sunday availability`}
 	title="Availability update"
 >
-	<Text class="m-0 text-xs font-semibold tracking-wide text-slate-500 uppercase">
+	<Text
+		class="m-0 text-xs font-semibold tracking-wide text-slate-500 uppercase"
+	>
 		Team member
 	</Text>
-	<Text class="m-0 mt-1 text-base font-semibold text-slate-900">{fullName}</Text>
+	<Text class="m-0 mt-1 text-base font-semibold text-slate-900">
+		{fullName}
+	</Text>
 	<Link href={`mailto:${email}`} class="text-sm text-brand-dark underline">
 		{email}
 	</Link>
 
 	{#if unavailable.length}
 		<Hr class="my-6 border-slate-200" />
-		<Text class="m-0 text-xs font-semibold tracking-wide text-slate-500 uppercase">
+		<Text
+			class="m-0 text-xs font-semibold tracking-wide text-slate-500 uppercase"
+		>
 			Can't serve on
 		</Text>
 		<Text class="m-0 mt-2 text-base leading-6 text-slate-800">
-			{#each unavailable as date, i}{#if i > 0}<br />{/if}{date}{/each}
+			{#each unavailable as date, i}
+				{#if i > 0}<br />{/if}{date}
+			{/each}
 		</Text>
 	{/if}
 
 	{#if available.length}
 		<Hr class="my-6 border-slate-200" />
-		<Text class="m-0 text-xs font-semibold tracking-wide text-slate-500 uppercase">
+		<Text
+			class="m-0 text-xs font-semibold tracking-wide text-slate-500 uppercase"
+		>
 			Available again on
 		</Text>
 		<Text class="m-0 mt-2 text-base leading-6 text-slate-800">
-			{#each available as date, i}{#if i > 0}<br />{/if}{date}{/each}
+			{#each available as date, i}
+				{#if i > 0}<br />{/if}{date}
+			{/each}
 		</Text>
 	{/if}
 

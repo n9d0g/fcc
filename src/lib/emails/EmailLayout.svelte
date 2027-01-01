@@ -30,7 +30,9 @@
 	<Body class="m-0 bg-slate-100 px-2 py-8 font-sans">
 		<Container class="mx-auto w-full max-w-[560px]">
 			<Section class="rounded-t-lg bg-brand px-6 py-5">
-				<Text class="m-0 text-xs font-semibold tracking-widest text-brand-light uppercase">
+				<Text
+					class="m-0 text-xs font-semibold tracking-widest text-brand-light uppercase"
+				>
 					Freedom in Christ Church
 				</Text>
 				<Heading as="h1" class="m-0 mt-1 text-2xl font-bold text-white">

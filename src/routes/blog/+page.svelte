@@ -13,10 +13,26 @@
 				label: 'Log in to write',
 				icon: 'lucide:log-in',
 			},
-			none: { href: '/blog/write', label: 'Request to write', icon: 'lucide:pen-line' },
-			pending: { href: '/blog/write', label: 'Request pending', icon: 'lucide:hourglass' },
-			rejected: { href: '/blog/write', label: 'Write for the blog', icon: 'lucide:pen-line' },
-			approved: { href: '/blog/write', label: 'Write a post', icon: 'lucide:pen-line' },
+			none: {
+				href: '/blog/write',
+				label: 'Request to write',
+				icon: 'lucide:pen-line',
+			},
+			pending: {
+				href: '/blog/write',
+				label: 'Request pending',
+				icon: 'lucide:hourglass',
+			},
+			rejected: {
+				href: '/blog/write',
+				label: 'Write for the blog',
+				icon: 'lucide:pen-line',
+			},
+			approved: {
+				href: '/blog/write',
+				label: 'Write a post',
+				icon: 'lucide:pen-line',
+			},
 		}[data.authorStatus]
 	)
 </script>
@@ -25,7 +41,9 @@
 	heading="Blog."
 	intro="Stories, devotionals and reflections written by the members of Freedom in Christ Church."
 >
-	<div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+	<div
+		class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+	>
 		<p class="text-muted max-w-xl">
 			Have something God has been teaching you? Members can write for the blog.
 			Every post is read by our leaders before it's published.

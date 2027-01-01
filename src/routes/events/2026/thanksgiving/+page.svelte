@@ -18,17 +18,35 @@
 			alt: 'The FCC family seated at tables in the hall for Thanksgiving dinner',
 			span: 'col-span-2 row-span-2',
 		},
-		{ url: dessertTable, alt: 'Two young women beside the Thanksgiving dessert table' },
-		{ url: dinnerTable1, alt: 'FCC members sharing a meal around a decorated table' },
+		{
+			url: dessertTable,
+			alt: 'Two young women beside the Thanksgiving dessert table',
+		},
+		{
+			url: dinnerTable1,
+			alt: 'FCC members sharing a meal around a decorated table',
+		},
 		{
 			url: worship,
 			alt: 'The congregation worshipping in front of a "Happy Thanksgiving 2026" slide',
 			span: 'col-span-2',
 		},
-		{ url: dinnerTable2, alt: 'A table of FCC members smiling for a selfie at Thanksgiving dinner' },
-		{ url: dessertHosts, alt: 'Volunteers standing behind the dessert table they prepared' },
-		{ url: desserts, alt: 'Cupcakes and desserts on the Thanksgiving dessert table' },
-		{ url: dinnerHall2, alt: 'Families and friends gathered around tables in the hall' },
+		{
+			url: dinnerTable2,
+			alt: 'A table of FCC members smiling for a selfie at Thanksgiving dinner',
+		},
+		{
+			url: dessertHosts,
+			alt: 'Volunteers standing behind the dessert table they prepared',
+		},
+		{
+			url: desserts,
+			alt: 'Cupcakes and desserts on the Thanksgiving dessert table',
+		},
+		{
+			url: dinnerHall2,
+			alt: 'Families and friends gathered around tables in the hall',
+		},
 	]
 </script>
 
@@ -42,9 +60,14 @@
 		<section aria-labelledby="gallery-title">
 			<p class="eyebrow">Moments</p>
 			<h2 id="gallery-title" class="h2 mt-3 mb-8">Giving thanks together</h2>
-			<div class="grid auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[200px] md:gap-4 lg:grid-cols-4">
+			<div
+				class="grid auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[200px] md:gap-4 lg:grid-cols-4"
+			>
 				{#each photos as photo (photo.url)}
-					<div class="overflow-hidden rounded-2xl bg-surface-200 {photo.span ?? ''}">
+					<div
+						class="overflow-hidden rounded-2xl bg-surface-200 {photo.span ??
+						''}"
+					>
 						<img
 							src={photo.url}
 							alt={photo.alt}
@@ -56,7 +79,10 @@
 			</div>
 		</section>
 
-		<section class="grid items-center gap-8 md:grid-cols-5" aria-labelledby="men-worship">
+		<section
+			class="grid items-center gap-8 md:grid-cols-5"
+			aria-labelledby="men-worship"
+		>
 			<!-- svelte-ignore a11y_media_has_caption -->
 			<video
 				controls
@@ -69,9 +95,12 @@
 				<p class="eyebrow">Worship</p>
 				<h2 id="men-worship" class="h2 mt-3">A song from our men's ministry</h2>
 				<p class="lede mt-4">
-					The men of FCC led us in a song of thanksgiving during the celebration.
+					The men of FCC led us in a song of thanksgiving during the
+					celebration.
 				</p>
-				<a href="/ministries/men" class="btn btn-outline mt-6">Meet the men's ministry</a>
+				<a href="/ministries/men" class="btn btn-outline mt-6">
+					Meet the men's ministry
+				</a>
 			</div>
 		</section>
 	</div>

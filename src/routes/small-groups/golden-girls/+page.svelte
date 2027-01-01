@@ -4,8 +4,14 @@
 	import SmallGroupPageContent from '#lib/components/small-groups/SmallGroupPageContent.svelte'
 	import type { PageGallery } from '#lib/types.js'
 
-	let { data }: { data: { gallery: PageGallery | null; links: typeof import('#lib/config/index.js').links } } =
-		$props()
+	let {
+		data,
+	}: {
+		data: {
+			gallery: PageGallery | null
+			links: typeof import('#lib/config/index.js').links
+		}
+	} = $props()
 	let gallery = $derived(data.gallery)
 	let links = $derived(data.links)
 </script>

@@ -34,9 +34,15 @@
 	]
 
 	const month = (iso: string) =>
-		new Date(iso).toLocaleDateString('en-CA', { timeZone: 'America/Toronto', month: 'short' })
+		new Date(iso).toLocaleDateString('en-CA', {
+			timeZone: 'America/Toronto',
+			month: 'short',
+		})
 	const day = (iso: string) =>
-		new Date(iso).toLocaleDateString('en-CA', { timeZone: 'America/Toronto', day: 'numeric' })
+		new Date(iso).toLocaleDateString('en-CA', {
+			timeZone: 'America/Toronto',
+			day: 'numeric',
+		})
 
 	let subscribing = $state(false)
 	const subscribed = $derived(!!form && 'subscribed' in form)
@@ -55,8 +61,12 @@
 		class="flex size-16 shrink-0 flex-col items-center justify-center rounded-2xl bg-primary-50 text-primary-800"
 		aria-hidden="true"
 	>
-		<span class="text-xs font-semibold tracking-wide uppercase">{month(event.start)}</span>
-		<span class="font-display text-2xl leading-none font-semibold">{day(event.start)}</span>
+		<span class="text-xs font-semibold tracking-wide uppercase">
+			{month(event.start)}
+		</span>
+		<span class="font-display text-2xl leading-none font-semibold">
+			{day(event.start)}
+		</span>
 	</div>
 {/snippet}
 
@@ -77,7 +87,9 @@
 							{@render dateBadge(event)}
 							<div class="min-w-0 flex-1 space-y-2">
 								<h3 class="h4">
-									{#if event.icon}<span aria-hidden="true">{event.icon}</span>{/if}
+									{#if event.icon}
+										<span aria-hidden="true">{event.icon}</span>
+									{/if}
 									{event.title}
 								</h3>
 								<p class="text-sm font-medium">
@@ -88,11 +100,15 @@
 									{eventLocation(event)}
 								</p>
 								{#if event.description}
-									<p class="text-muted pt-1 whitespace-pre-line">{event.description}</p>
+									<p class="text-muted pt-1 whitespace-pre-line">
+										{event.description}
+									</p>
 								{/if}
 								<div class="flex flex-wrap items-center gap-2 pt-2">
 									<details class="relative">
-										<summary class="btn btn-sm btn-outline cursor-pointer list-none">
+										<summary
+											class="btn btn-sm btn-outline cursor-pointer list-none"
+										>
 											<Icon icon="lucide:calendar-plus" class="size-4" />
 											Add to calendar
 										</summary>
@@ -103,23 +119,30 @@
 												href={googleCalendarUrl(event)}
 												target="_blank"
 												rel="noopener noreferrer"
-												class="rounded-lg px-3 py-2 text-sm hover:bg-surface-100">Google Calendar</a
+												class="rounded-lg px-3 py-2 text-sm hover:bg-surface-100"
 											>
+												Google Calendar
+											</a>
 											<a
 												href={outlookCalendarUrl(event)}
 												target="_blank"
 												rel="noopener noreferrer"
-												class="rounded-lg px-3 py-2 text-sm hover:bg-surface-100">Outlook</a
+												class="rounded-lg px-3 py-2 text-sm hover:bg-surface-100"
 											>
+												Outlook
+											</a>
 											<a
 												href="/events/calendar/{event._id}"
 												class="rounded-lg px-3 py-2 text-sm hover:bg-surface-100"
-												>Apple / other (.ics)</a
 											>
+												Apple / other (.ics)
+											</a>
 										</div>
 									</details>
 									{#if event.link}
-										<a href={event.link} class="btn btn-sm btn-primary">More details</a>
+										<a href={event.link} class="btn btn-sm btn-primary">
+											More details
+										</a>
 									{/if}
 								</div>
 							</div>
@@ -132,8 +155,9 @@
 						<Icon icon="lucide:calendar-clock" class="size-6" />
 					</span>
 					<p class="max-w-md text-lg">
-						No special events are scheduled right now. We still meet every Sunday at
-						10:30 AM, and you can sign up below to hear when something is added.
+						No special events are scheduled right now. We still meet every
+						Sunday at 10:30 AM, and you can sign up below to hear when something
+						is added.
 					</p>
 				</div>
 			{/if}
@@ -151,18 +175,24 @@
 			<div class="grid items-center gap-8 lg:grid-cols-2">
 				<div>
 					<p class="eyebrow text-secondary-300">Stay in the loop</p>
-					<h2 id="event-updates" class="h2 mt-3 text-white">Get new events by email</h2>
+					<h2 id="event-updates" class="h2 mt-3 text-white">
+						Get new events by email
+					</h2>
 					<p class="mt-4 text-primary-100">
-						We'll email you when a new FCC event is added, with a one-tap link to add
-						it to Google, Outlook or Apple Calendar. Unsubscribe any time.
+						We'll email you when a new FCC event is added, with a one-tap link
+						to add it to Google, Outlook or Apple Calendar. Unsubscribe any
+						time.
 					</p>
 				</div>
 
 				{#if subscribed}
 					<p class="rounded-2xl bg-white/10 p-5 text-primary-50" role="status">
-						<Icon icon="lucide:mail-check" class="mr-1 inline size-5 align-text-bottom" />
-						Almost done! Check your inbox and press the link in our email to confirm
-						your subscription.
+						<Icon
+							icon="lucide:mail-check"
+							class="mr-1 inline size-5 align-text-bottom"
+						/>
+						Almost done! Check your inbox and press the link in our email to
+						confirm your subscription.
 					</p>
 				{:else}
 					<form
@@ -219,21 +249,29 @@
 					<svelte:element
 						this={Tag}
 						href={event.link || undefined}
-						class="card flex items-center gap-4 p-5 {event.link ? 'card-hover group' : ''}"
+						class="card flex items-center gap-4 p-5 {event.link
+							? 'card-hover group'
+							: ''}"
 					>
 						{@render dateBadge(event)}
 						<span class="min-w-0 flex-1">
 							<span class="block font-semibold">
-								{#if event.icon}<span aria-hidden="true">{event.icon}</span>{/if}
+								{#if event.icon}
+									<span aria-hidden="true">{event.icon}</span>
+								{/if}
 								{event.title}
 							</span>
-							<span class="text-muted block text-sm">{formatEventDay(event.start)}</span>
+							<span class="text-muted block text-sm">
+								{formatEventDay(event.start)}
+							</span>
 						</span>
 						{#if event.link}
 							<span
 								class="flex size-9 items-center justify-center rounded-full bg-primary-50 text-primary-700 transition group-hover:bg-primary-700 group-hover:text-white"
-								aria-hidden="true">→</span
+								aria-hidden="true"
 							>
+								→
+							</span>
 						{/if}
 					</svelte:element>
 				{/each}

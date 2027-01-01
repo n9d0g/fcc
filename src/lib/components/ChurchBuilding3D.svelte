@@ -69,7 +69,10 @@
 	}
 </script>
 
-<figure bind:this={container} class="card flex flex-col overflow-hidden p-0 {className}">
+<figure
+	bind:this={container}
+	class="card flex flex-col overflow-hidden p-0 {className}"
+>
 	<div class="relative min-h-72 flex-1 bg-tertiary-50 md:min-h-80">
 		<canvas
 			bind:this={canvas}
@@ -80,16 +83,19 @@
 			aria-hidden="true"
 		></canvas>
 		<p class="sr-only">
-			3D model of 5225 Orbitor Drive: a long beige building with red tile and a yellow stripe
-			along the bottom, arched entrances and sloped glass sunrooms, with parking across the
-			aisle. A car drives to the far end and parks across from Unit 3, where the entrance is
-			inside the arch beside the Kalayaan Community Centre sign.
+			3D model of 5225 Orbitor Drive: a long beige building with red tile and a
+			yellow stripe along the bottom, arched entrances and sloped glass
+			sunrooms, with parking across the aisle. A car drives to the far end and
+			parks across from Unit 3, where the entrance is inside the arch beside the
+			Kalayaan Community Centre sign.
 		</p>
 
 		{#if status !== 'ready'}
 			<div class="absolute inset-0 grid place-items-center text-sm text-muted">
 				{#if status === 'error'}
-					<p class="px-6 text-center">The 3D view isn't supported on this device.</p>
+					<p class="px-6 text-center">
+						The 3D view isn't supported on this device.
+					</p>
 				{:else}
 					<span class="flex items-center gap-2">
 						<Icon icon="lucide:loader-circle" class="size-5 animate-spin" />
@@ -124,11 +130,14 @@
 		{/if}
 	</div>
 	<figcaption class="flex items-start gap-2 border-t border-line p-4 text-sm">
-		<Icon icon="lucide:map-pin" class="mt-0.5 size-4 shrink-0 text-secondary-600" />
+		<Icon
+			icon="lucide:map-pin"
+			class="mt-0.5 size-4 shrink-0 text-secondary-600"
+		/>
 		<span>
-			Drive all the way to the far end of the lot to <strong>Unit 3</strong>, then look for the
-			<strong>Kalayaan Community Centre</strong> sign. Our door is just inside the arch, on the
-			left.
+			Drive all the way to the far end of the lot to <strong>Unit 3</strong>,
+			then look for the <strong>Kalayaan Community Centre</strong> sign. Our
+			door is just inside the arch, on the left.
 			<span class="text-muted">Drag sideways to look around.</span>
 		</span>
 	</figcaption>

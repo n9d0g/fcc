@@ -10,21 +10,23 @@
 
 <FccLayout heading="Generosity is a form of Worship.">
 	<!-- Intro -->
-	<section class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+	<section
+		class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16"
+	>
 		<div class="order-2 space-y-5 lg:order-1">
 			<p class="lede" data-testid="give-description">
 				At Freedom in Christ Church, we believe in the joy of giving.
-				<a href={links.verse1} target="_blank" class="anchor whitespace-nowrap"
-					>(2 Corinthians 9:7)</a
-				>
+				<a href={links.verse1} target="_blank" class="anchor whitespace-nowrap">
+					(2 Corinthians 9:7)
+				</a>
 			</p>
 			<p class="lede">
 				More than being a rule to follow, we give because God is our ultimate
 				provider and gives us everything we need to live and do the good work He
 				has called us to do.
-				<a href={links.verse2} target="_blank" class="anchor whitespace-nowrap"
-					>(2 Corinthians 9:8)</a
-				>
+				<a href={links.verse2} target="_blank" class="anchor whitespace-nowrap">
+					(2 Corinthians 9:8)
+				</a>
 			</p>
 			<p class="lede">
 				We value the discipline of giving our tithes and offerings because it
@@ -96,8 +98,8 @@
 			<blockquote
 				class="mx-auto max-w-3xl font-display text-2xl leading-snug text-white md:text-3xl"
 			>
-				"Each of you should give what you have decided in your heart to give, not
-				reluctantly or under compulsion, for God loves a cheerful giver."
+				"Each of you should give what you have decided in your heart to give,
+				not reluctantly or under compulsion, for God loves a cheerful giver."
 			</blockquote>
 			<figcaption class="eyebrow mt-6 text-secondary-300">
 				2 Corinthians 9:7 (NIV)

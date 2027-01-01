@@ -58,7 +58,13 @@
 				</tr>
 			</thead>
 			<tbody>
-				{#each Array(Math.max(...Object.values(transformedAssignments).map((arr) => arr.length))) as _, i}
+				{#each
+					Array(
+						Math.max(
+							...Object.values(transformedAssignments).map((arr) => arr.length)
+						)
+					) as _, i
+				}
 					<tr>
 						<td class="table-cell-fit">
 							{transformedAssignments.LEADER[i] || ''}

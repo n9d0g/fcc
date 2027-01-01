@@ -50,13 +50,17 @@
 			<div class="flex flex-wrap items-center gap-2">
 				<a
 					href="/admin/worship-requests/{r.id}"
-					class="font-semibold text-ink hover:underline">{r.full_name}</a
+					class="font-semibold text-ink hover:underline"
 				>
+					{r.full_name}
+				</a>
 				<span
 					class="rounded-full px-2 py-0.5 text-xs font-medium capitalize {badge[
 						r.status
-					]}">{r.status}</span
+					]}"
 				>
+					{r.status}
+				</span>
 			</div>
 			<a href="mailto:{r.email}" class="anchor text-sm">{r.email}</a>
 			<p class="text-sm">{r.roles.map(roleLabel).join(', ')}</p>
@@ -73,7 +77,11 @@
 
 		<div class="flex shrink-0 gap-2">
 			{#if r.status !== 'approved'}
-				<form method="POST" action="?/approve" use:enhance={submit(r.id, r.full_name)}>
+				<form
+					method="POST"
+					action="?/approve"
+					use:enhance={submit(r.id, r.full_name)}
+				>
 					<input type="hidden" name="id" value={r.id} />
 					<button class="btn btn-sm btn-primary" disabled={busyId === r.id}>
 						Approve
@@ -81,7 +89,11 @@
 				</form>
 			{/if}
 			{#if r.status !== 'rejected'}
-				<form method="POST" action="?/reject" use:enhance={submit(r.id, r.full_name)}>
+				<form
+					method="POST"
+					action="?/reject"
+					use:enhance={submit(r.id, r.full_name)}
+				>
 					<input type="hidden" name="id" value={r.id} />
 					<button class="btn btn-sm btn-outline" disabled={busyId === r.id}>
 						{r.status === 'approved' ? 'Remove' : 'Decline'}

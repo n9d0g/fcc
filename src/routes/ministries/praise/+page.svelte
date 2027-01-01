@@ -32,15 +32,13 @@
 	>
 		{#snippet howToJoinContent()}
 			<p class="mb-2">
-				To join our Praise and Worship Ministry, <a
-					href="/ministries/praise/join"
-					class="anchor">send us a request</a
-				>
+				To join our Praise and Worship Ministry,
+				<a href="/ministries/praise/join" class="anchor">send us a request</a>
 				letting us know which instrument you play or if you're interested in
 				vocals. You can also
-				<a href="https://www.instagram.com/fcc.canada/" class="anchor"
-					>message us on Instagram</a
-				>. We'll be happy to connect with you, provide more information, and
+				<a href="https://www.instagram.com/fcc.canada/" class="anchor">
+					message us on Instagram
+				</a>. We'll be happy to connect with you, provide more information, and
 				discuss how you can become a vital part of our worship team.
 			</p>
 			<a href="/ministries/praise/join" class="btn btn-primary mb-6">
