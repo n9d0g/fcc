@@ -79,14 +79,16 @@
 		<div class="max-w-3xl">
 			<h2 class="h2">Welcome to Our Sunday School Ministry!</h2>
 			<p class="lede mt-5">
-				Welcome to our vibrant and engaging Sunday School program, where children
-				of all ages are invited to embark on an exciting journey of faith, fun,
-				and friendship. Our program is designed to cater to the unique needs and
-				developmental stages of three distinct age groups:
+				Welcome to our vibrant and engaging Sunday School program, where
+				children of all ages are invited to embark on an exciting journey of
+				faith, fun, and friendship. Our program is designed to cater to the
+				unique needs and developmental stages of three distinct age groups:
 			</p>
 			<div class="mt-8 grid gap-3 sm:grid-cols-3">
 				{#each ageGroups as group}
-					<div class="rounded-2xl border border-secondary-200 bg-secondary-50 px-5 py-4">
+					<div
+						class="rounded-2xl border border-secondary-200 bg-secondary-50 px-5 py-4"
+					>
 						<p class="font-semibold">{group.label}</p>
 						<p class="text-sm text-muted">{group.sublabel}</p>
 					</div>
@@ -107,7 +109,9 @@
 
 		<!-- Call to Action -->
 		<div class="rounded-3xl bg-primary-800 px-8 py-12 text-center md:px-16">
-			<p class="mx-auto max-w-3xl font-display text-2xl leading-snug text-white md:text-3xl">
+			<p
+				class="mx-auto max-w-3xl font-display text-2xl leading-snug text-white md:text-3xl"
+			>
 				Come be a part of our Sunday School family, where we're not just shaping
 				minds, but also touching hearts and souls.
 			</p>
@@ -136,7 +140,10 @@
 											class="group flex items-center justify-between gap-3 py-3 font-medium hover:text-primary-700"
 										>
 											<span class="flex items-center gap-3">
-												<Icon icon="lucide:file-text" class="size-4 text-secondary-600" />
+												<Icon
+													icon="lucide:file-text"
+													class="size-4 text-secondary-600"
+												/>
 												{link.title}
 											</span>
 											<Icon

@@ -24,7 +24,10 @@
 		class="flex flex-col gap-3 border-t border-line p-4 sm:flex-row sm:items-center sm:justify-between"
 	>
 		<span class="flex items-start gap-2 text-sm">
-			<Icon icon="lucide:map-pin" class="mt-0.5 size-4 shrink-0 text-secondary-600" />
+			<Icon
+				icon="lucide:map-pin"
+				class="mt-0.5 size-4 shrink-0 text-secondary-600"
+			/>
 			{address}
 		</span>
 		<a

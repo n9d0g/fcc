@@ -35,8 +35,8 @@
 					Preview · {POST_STATUS_LABEL[post.status]}
 				</p>
 				<p class="text-sm text-warning-800">
-					Only you{data.canReview ? ', the author' : ''} and the blog reviewers can
-					see this post until it's published.
+					Only you{data.canReview ? ', the author' : ''} and the blog reviewers
+					can see this post until it's published.
 				</p>
 				{#if post.review_note && (data.isAuthor || data.canReview)}
 					<p class="text-sm whitespace-pre-line text-warning-900">
@@ -45,7 +45,10 @@
 					</p>
 				{/if}
 				{#if data.isAuthor}
-					<a href="/blog/write/{post.id}" class="btn btn-sm btn-outline self-start">
+					<a
+						href="/blog/write/{post.id}"
+						class="btn btn-sm btn-outline self-start"
+					>
 						<Icon icon="lucide:pencil" class="size-4" />
 						Edit post
 					</a>
@@ -63,7 +66,8 @@
 		<p class="text-muted mb-8 text-sm">
 			By <span class="font-medium text-ink">{post.author_name}</span>
 			{#if post.published_at}
-				· <time datetime={post.published_at}>
+				·
+				<time datetime={post.published_at}>
 					{format(new Date(post.published_at), 'MMMM d, yyyy')}
 				</time>
 			{/if}
@@ -82,7 +86,9 @@
 					</ul>
 				{:else}
 					<p>
-						{#each block.lines as line, j (j)}{#if j > 0}<br />{/if}{line}{/each}
+						{#each block.lines as line, j (j)}
+							{#if j > 0}<br />{/if}{line}
+						{/each}
 					</p>
 				{/if}
 			{/each}

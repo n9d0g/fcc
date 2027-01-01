@@ -23,12 +23,14 @@
 		{
 			emoji: '🌍',
 			title: 'Global Intercession',
-			description: 'Praying for the pressing needs of the world and current events.',
+			description:
+				'Praying for the pressing needs of the world and current events.',
 		},
 		{
 			emoji: '🍁',
 			title: 'National Focus',
-			description: 'Lifting up Canada in prayer for its well-being and prosperity.',
+			description:
+				'Lifting up Canada in prayer for its well-being and prosperity.',
 		},
 		{
 			emoji: '✈️',
@@ -67,15 +69,16 @@
 	>
 		{#snippet howToJoinContent()}
 			<p class="mb-2">
-				To join our Weekly Prayer Meeting on Zoom, simply click the provided link
-				at 7 PM every Wednesday. If you have specific prayer requests or topics
-				you'd like us to pray for, feel free to share them during the meeting.
-				Your presence and prayers are a valuable addition to our community.
+				To join our Weekly Prayer Meeting on Zoom, simply click the provided
+				link at 7 PM every Wednesday. If you have specific prayer requests or
+				topics you'd like us to pray for, feel free to share them during the
+				meeting. Your presence and prayers are a valuable addition to our
+				community.
 			</p>
 			<p>
-				Come be a part of this transformative time of seeking God's face, sharing
-				burdens, and lifting one another up in prayer. We look forward to
-				connecting with you every Wednesday at 7 PM.
+				Come be a part of this transformative time of seeking God's face,
+				sharing burdens, and lifting one another up in prayer. We look forward
+				to connecting with you every Wednesday at 7 PM.
 			</p>
 		{/snippet}
 
@@ -88,11 +91,16 @@
 					class="mb-6 flex items-start gap-3 rounded-2xl border border-secondary-200 bg-secondary-50 p-4"
 					role="status"
 				>
-					<Icon icon="lucide:book-open" class="mt-0.5 size-5 shrink-0 text-secondary-700" />
+					<Icon
+						icon="lucide:book-open"
+						class="mt-0.5 size-5 shrink-0 text-secondary-700"
+					/>
 					<span>
 						You're leading the devotional on
-						<strong>{data.mine.map((d) => formatMeetingDate(d, 'short')).join(', ')}</strong>.
-						We'll email you a reminder two weeks before, one week before and on the day.
+						<strong>
+							{data.mine.map((d) => formatMeetingDate(d, 'short')).join(', ')}
+						</strong>. We'll email you a reminder two weeks before, one week
+						before and on the day.
 					</span>
 				</p>
 			{/if}
@@ -112,15 +120,25 @@
 						</tr>
 					</thead>
 					<tbody>
-						{#each searchFilter(prayerData, 'leader_name', filterQuery) as row (row.id)}
+						{#each
+							searchFilter(
+								prayerData,
+								'leader_name',
+								filterQuery
+							) as row (row.id)
+						}
 							<tr>
-								<td class="whitespace-nowrap">{formatMeetingDate(row.meeting_date, 'short')}</td>
+								<td class="whitespace-nowrap">
+									{formatMeetingDate(row.meeting_date, 'short')}
+								</td>
 								<td>{row.leader_name ?? 'TBA'}</td>
 								<td>{row.scripture ?? ''}</td>
 							</tr>
 						{:else}
 							<tr>
-								<td colspan="3" class="text-muted">No upcoming meetings scheduled yet.</td>
+								<td colspan="3" class="text-muted">
+									No upcoming meetings scheduled yet.
+								</td>
 							</tr>
 						{/each}
 					</tbody>

@@ -49,7 +49,9 @@
 		{#if status === 'published'}
 			<form method="POST" action="{action}?/unpublish" use:enhance={submit}>
 				<input type="hidden" name="id" value={id} />
-				<button class="btn btn-sm btn-outline" disabled={busy}>Unpublish</button>
+				<button class="btn btn-sm btn-outline" disabled={busy}>
+					Unpublish
+				</button>
 			</form>
 		{:else}
 			<form method="POST" action="{action}?/publish" use:enhance={submit}>
@@ -79,7 +81,9 @@
 		>
 			<input type="hidden" name="id" value={id} />
 			<label class="label flex flex-col gap-1 text-sm">
-				<span>Note for the author <span class="text-muted">(optional)</span></span>
+				<span>
+					Note for the author <span class="text-muted">(optional)</span>
+				</span>
 				<textarea
 					class="textarea min-h-20 text-sm"
 					name="note"

@@ -23,7 +23,9 @@
 	let filterTerm = $state<keyof ScheduleRow>('lead')
 	let searchTerm = $state('')
 
-	let upToDatePraiseData = $derived(updatedDataFiltered<ScheduleRow>(data.praise, 'date'))
+	let upToDatePraiseData = $derived(
+		updatedDataFiltered<ScheduleRow>(data.praise, 'date')
+	)
 
 	// Derived values
 	let filteredData = $derived(
@@ -88,7 +90,8 @@
 			{#if searchTerm.length !== 0}
 				<div class="transition-all">
 					<p class="text-center text-sm text-muted sm:text-left">
-						{filteredData.length} week{filteredData.length === 1 ? '' : 's'} found.
+						{filteredData.length} week{filteredData.length === 1 ? '' : 's'}
+						found.
 					</p>
 				</div>
 			{/if}
@@ -143,7 +146,10 @@
 		</div>
 	{:else}
 		<div class="card my-8 p-8 text-center">
-			<Icon icon="lucide:calendar-x" class="mx-auto mb-4 h-16 w-16 text-surface-400" />
+			<Icon
+				icon="lucide:calendar-x"
+				class="mx-auto mb-4 h-16 w-16 text-surface-400"
+			/>
 			<h3 class="h3 mb-2">No Schedule Available</h3>
 			<p class="text-muted">
 				A schedule hasn't been created yet. Please check back later.

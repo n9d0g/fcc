@@ -69,11 +69,15 @@
 		</span>
 	</div>
 	<div class="flex flex-1 flex-col gap-3 p-5">
-		<p class="text-xs font-semibold tracking-wider text-secondary-700 uppercase">
+		<p
+			class="text-xs font-semibold tracking-wider text-secondary-700 uppercase"
+		>
 			{formattedDate}
 		</p>
 		<h3 class="font-display text-xl leading-snug font-semibold">{title}</h3>
-		<div class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-sm text-muted">
+		<div
+			class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-sm text-muted"
+		>
 			<span class="inline-flex items-center gap-1.5">
 				<Icon icon="lucide:user-round" class="size-3.5" />
 				{speaker}

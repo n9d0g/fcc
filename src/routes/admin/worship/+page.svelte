@@ -9,8 +9,12 @@
 
 	let { data }: { data: PageData } = $props()
 
-	const upcoming = $derived(data.services.filter((s) => s.service_date >= data.today))
-	const recent = $derived(data.services.filter((s) => s.service_date < data.today).reverse())
+	const upcoming = $derived(
+		data.services.filter((s) => s.service_date >= data.today)
+	)
+	const recent = $derived(
+		data.services.filter((s) => s.service_date < data.today).reverse()
+	)
 
 	let busy = $state<string | null>(null)
 
@@ -30,7 +34,10 @@
 			keepFields = false
 		): SubmitFunction =>
 		({ action, cancel }) => {
-			if (action.search.includes('removeFromRoster') && !confirm('Remove from the roster?')) {
+			if (
+				action.search.includes('removeFromRoster') &&
+				!confirm('Remove from the roster?')
+			) {
 				cancel()
 				return
 			}
@@ -41,7 +48,9 @@
 				if (result.type === 'success' && success) {
 					toaster.success({ title: success(result.data ?? {}) })
 				} else if (result.type === 'failure') {
-					toaster.error({ title: String(result.data?.message ?? 'Something went wrong.') })
+					toaster.error({
+						title: String(result.data?.message ?? 'Something went wrong.'),
+					})
 				}
 			}
 		}
@@ -61,7 +70,10 @@
 				<form
 					method="POST"
 					action="?/addSundays"
-					use:enhance={submit('sundays', (d) => `Added ${d.added ?? 0} Sundays`)}
+					use:enhance={submit(
+						'sundays',
+						(d) => `Added ${d.added ?? 0} Sundays`
+					)}
 				>
 					<button class="btn btn-sm btn-outline" disabled={busy === 'sundays'}>
 						<Icon icon="lucide:calendar-plus" class="size-4" />
@@ -76,15 +88,21 @@
 				class="flex flex-wrap items-end gap-2"
 			>
 				<label class="label flex flex-col gap-1 text-sm">
-					<span>Another date <span class="text-muted">(e.g. Good Friday)</span></span>
+					<span>
+						Another date <span class="text-muted">(e.g. Good Friday)</span>
+					</span>
 					<input class="input" type="date" name="serviceDate" required />
 				</label>
-				<button class="btn btn-primary" disabled={busy === 'create'}>Add service</button>
+				<button class="btn btn-primary" disabled={busy === 'create'}>
+					Add service
+				</button>
 			</form>
 		</section>
 
 		<section aria-labelledby="upcoming-services">
-			<h2 id="upcoming-services" class="h3 mb-4">Upcoming ({upcoming.length})</h2>
+			<h2 id="upcoming-services" class="h3 mb-4">
+				Upcoming ({upcoming.length})
+			</h2>
 			{#if upcoming.length}
 				<ul class="card divide-y divide-line">
 					{#each upcoming as s (s.id)}
@@ -93,21 +111,28 @@
 								href="/admin/worship/{s.id}"
 								class="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-4 hover:bg-surface-100"
 							>
-								<span class="w-40 shrink-0 font-semibold">{formatSunday(s.service_date)}</span>
+								<span class="w-40 shrink-0 font-semibold">
+									{formatSunday(s.service_date)}
+								</span>
 								<span class="min-w-0 flex-1 text-sm text-muted">
-									{s.lead ?? 'No leader yet'}{s.topic ? ` · ${s.topic}` : ''}{s.speaker
-										? ` · ${s.speaker}`
-										: ''}
+									{s.lead ?? 'No leader yet'}{s.topic
+										? ` · ${s.topic}`
+										: ''}{s.speaker ? ` · ${s.speaker}` : ''}
 								</span>
 								<span class="flex items-center gap-2 text-xs">
 									{#if !s.lead}
-										<span class="rounded-full bg-warning-100 px-2 py-0.5 font-medium text-warning-800"
-											>Needs a leader</span
+										<span
+											class="rounded-full bg-warning-100 px-2 py-0.5 font-medium text-warning-800"
 										>
+											Needs a leader
+										</span>
 									{/if}
 									<span class="text-muted">{s.songs.length} songs</span>
 									{#if s.chords_url}
-										<Icon icon="lucide:file-music" class="size-4 text-success-700" />
+										<Icon
+											icon="lucide:file-music"
+											class="size-4 text-success-700"
+										/>
 										<span class="sr-only">Chords uploaded</span>
 									{/if}
 									<Icon icon="lucide:chevron-right" class="size-4 text-muted" />
@@ -132,7 +157,9 @@
 								class="flex flex-wrap justify-between gap-2 px-5 py-3 text-sm hover:bg-surface-100"
 							>
 								<span class="font-medium">{formatSunday(s.service_date)}</span>
-								<span class="text-muted">{s.lead ?? '—'}{s.topic ? ` · ${s.topic}` : ''}</span>
+								<span class="text-muted">
+									{s.lead ?? '—'}{s.topic ? ` · ${s.topic}` : ''}
+								</span>
 							</a>
 						</li>
 					{/each}
@@ -143,8 +170,8 @@
 		<section aria-labelledby="roster">
 			<h2 id="roster" class="h3 mb-1">Team roster</h2>
 			<p class="mb-4 text-sm text-muted">
-				Shown under the schedule as "Praise Team Assignments", and suggested while filling in a
-				service.
+				Shown under the schedule as "Praise Team Assignments", and suggested
+				while filling in a service.
 			</p>
 			<form
 				method="POST"
@@ -162,7 +189,12 @@
 			>
 				<label class="label flex flex-col gap-1 text-sm">
 					<span>Position</span>
-					<select class="select" name="position" required bind:value={rosterPosition}>
+					<select
+						class="select"
+						name="position"
+						required
+						bind:value={rosterPosition}
+					>
 						{#each WORSHIP_POSITIONS as p (p.value)}
 							<option value={p.value}>{p.label}</option>
 						{/each}
@@ -189,7 +221,9 @@
 						bind:value={rosterName}
 					/>
 				</label>
-				<button class="btn btn-primary" disabled={busy === 'roster'}>Add</button>
+				<button class="btn btn-primary" disabled={busy === 'roster'}>
+					Add
+				</button>
 			</form>
 			<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 				{#each WORSHIP_POSITIONS as p (p.value)}
@@ -214,7 +248,9 @@
 											method="POST"
 											action="?/linkRoster"
 											use:enhance={submit(r.id, (d) =>
-												d.rosterLinked ? `Linked ${d.name}` : `Unlinked ${d.name}`
+												d.rosterLinked
+													? `Linked ${d.name}`
+													: `Unlinked ${d.name}`
 											)}
 										>
 											<input type="hidden" name="id" value={r.id} />
@@ -224,14 +260,18 @@
 													class="select w-32 py-1 text-xs"
 													name="userId"
 													disabled={busy === r.id}
-													onchange={(e) => e.currentTarget.form?.requestSubmit()}
+													onchange={(e) =>
+														e.currentTarget.form?.requestSubmit()
+													}
 												>
 													<!-- selected (not value) so a reset after a failed save goes back to the saved account -->
-													<option value="" selected={!r.user_id}>No account</option>
+													<option value="" selected={!r.user_id}>
+														No account
+													</option>
 													{#each data.users as u (u.id)}
-														<option value={u.id} selected={u.id === r.user_id}
-															>{userLabel(u)}</option
-														>
+														<option value={u.id} selected={u.id === r.user_id}>
+															{userLabel(u)}
+														</option>
 													{/each}
 												</select>
 											</label>

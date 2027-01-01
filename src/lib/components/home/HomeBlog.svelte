@@ -5,8 +5,9 @@
 
 	let {
 		posts,
-	}: { posts: Array<ComponentProps<typeof PostCard>['post'] & { id: string }> } =
-		$props()
+	}: {
+		posts: Array<ComponentProps<typeof PostCard>['post'] & { id: string }>
+	} = $props()
 </script>
 
 <section class="section bg-white">

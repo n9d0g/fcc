@@ -1,5 +1,11 @@
 <script lang="ts">
-	import { Button, Hr, Link, Section, Text } from '@better-svelte-email/components'
+	import {
+		Button,
+		Hr,
+		Link,
+		Section,
+		Text,
+	} from '@better-svelte-email/components'
 	import EmailLayout from './EmailLayout.svelte'
 
 	let {
@@ -45,13 +51,17 @@
 
 	{#if description}
 		<Text class="m-0 mt-4 text-base leading-6 text-slate-700">
-			{#each description.split(/\r?\n/) as line, i}{#if i > 0}<br />{/if}{line}{/each}
+			{#each description.split(/\r?\n/) as line, i}
+				{#if i > 0}<br />{/if}{line}
+			{/each}
 		</Text>
 	{/if}
 
 	<Hr class="my-6 border-slate-200" />
 
-	<Text class="m-0 text-xs font-semibold tracking-wide text-slate-500 uppercase">
+	<Text
+		class="m-0 text-xs font-semibold tracking-wide text-slate-500 uppercase"
+	>
 		Add to your calendar
 	</Text>
 	<Section class="mt-3">
@@ -82,12 +92,16 @@
 	</Section>
 
 	<Text class="m-0 mt-4 text-sm text-slate-600">
-		<Link href={detailsUrl} class="text-brand-dark underline">See all upcoming events</Link>
+		<Link href={detailsUrl} class="text-brand-dark underline">
+			See all upcoming events
+		</Link>
 	</Text>
 
 	{#snippet footer()}
-		You're receiving this because you subscribed to event updates from Freedom in
-		Christ Church, {address}.
-		<Link href={unsubscribeUrl} class="text-slate-500 underline">Unsubscribe</Link>
+		You're receiving this because you subscribed to event updates from Freedom
+		in Christ Church, {address}.
+		<Link href={unsubscribeUrl} class="text-slate-500 underline">
+			Unsubscribe
+		</Link>
 	{/snippet}
 </EmailLayout>

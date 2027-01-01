@@ -38,8 +38,10 @@
 		} catch {}
 	}
 
-	const linkFor = (block: NonNullable<Banner['body']>[number], marks: string[]) =>
-		block.markDefs?.find((def) => marks.includes(def._key))?.href
+	const linkFor = (
+		block: NonNullable<Banner['body']>[number],
+		marks: string[]
+	) => block.markDefs?.find((def) => marks.includes(def._key))?.href
 </script>
 
 {#if visible && banner}
@@ -57,7 +59,9 @@
 			</span>
 
 			<div class="min-w-0 flex-1">
-				<p class="text-[0.7rem] font-semibold tracking-[0.18em] text-secondary-300 uppercase">
+				<p
+					class="text-[0.7rem] font-semibold tracking-[0.18em] text-secondary-300 uppercase"
+				>
 					Announcement
 				</p>
 				<h2

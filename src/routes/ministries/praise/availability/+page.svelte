@@ -42,7 +42,8 @@
 			await update({ reset: false })
 			if (result.type === 'success') {
 				const changed =
-					(result.data?.added?.length ?? 0) + (result.data?.removed?.length ?? 0)
+					(result.data?.added?.length ?? 0) +
+					(result.data?.removed?.length ?? 0)
 				toaster.success({
 					title: changed ? 'Availability saved' : 'No changes to save',
 					description: changed

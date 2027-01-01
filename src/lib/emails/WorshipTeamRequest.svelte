@@ -1,5 +1,11 @@
 <script lang="ts">
-	import { Button, Hr, Link, Section, Text } from '@better-svelte-email/components'
+	import {
+		Button,
+		Hr,
+		Link,
+		Section,
+		Text,
+	} from '@better-svelte-email/components'
 	import EmailLayout from './EmailLayout.svelte'
 
 	let {
@@ -23,17 +29,23 @@
 	preview={`${fullName} would like to join the worship team`}
 	title="New worship team request"
 >
-	<Text class="m-0 text-xs font-semibold tracking-wide text-slate-500 uppercase">
+	<Text
+		class="m-0 text-xs font-semibold tracking-wide text-slate-500 uppercase"
+	>
 		From
 	</Text>
-	<Text class="m-0 mt-1 text-base font-semibold text-slate-900">{fullName}</Text>
+	<Text class="m-0 mt-1 text-base font-semibold text-slate-900">
+		{fullName}
+	</Text>
 	<Link href={`mailto:${email}`} class="text-sm text-brand-dark underline">
 		{email}
 	</Link>
 
 	<Hr class="my-6 border-slate-200" />
 
-	<Text class="m-0 text-xs font-semibold tracking-wide text-slate-500 uppercase">
+	<Text
+		class="m-0 text-xs font-semibold tracking-wide text-slate-500 uppercase"
+	>
 		Would like to serve on
 	</Text>
 	<Text class="m-0 mt-2 text-base leading-6 text-slate-800">
@@ -47,7 +59,9 @@
 			Message
 		</Text>
 		<Text class="m-0 mt-2 text-base leading-6 text-slate-800">
-			{#each message.split(/\r?\n/) as line, i}{#if i > 0}<br />{/if}{line}{/each}
+			{#each message.split(/\r?\n/) as line, i}
+				{#if i > 0}<br />{/if}{line}
+			{/each}
 		</Text>
 	{/if}
 

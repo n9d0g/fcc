@@ -22,7 +22,10 @@
 	})
 
 	let paginatedSource = $derived(
-		sortedSermons.slice(currentPage * pageSize, currentPage * pageSize + pageSize)
+		sortedSermons.slice(
+			currentPage * pageSize,
+			currentPage * pageSize + pageSize
+		)
 	)
 
 	// Reset page when filter changes
@@ -57,7 +60,8 @@
 	<!-- sermon paginator -->
 	{#if bindVal !== ''}
 		<p transition:fade={{ duration: 150 }} class="mt-4 text-sm text-muted">
-			{sortedSermons.length} result{sortedSermons.length !== 1 ? 's' : ''} found:
+			{sortedSermons.length} result{sortedSermons.length !== 1 ? 's' : ''}
+			found:
 		</p>
 	{/if}
 

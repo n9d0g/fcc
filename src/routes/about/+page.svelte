@@ -29,19 +29,25 @@
 				<p class="eyebrow">Visit us</p>
 				<h2 id="visit-us" class="h2 mt-3">Where to find us</h2>
 				<p class="lede mt-4">
-					We meet every Sunday at 10:30 AM in Mississauga. Can't make it in person?
-					Join us online on Zoom.
+					We meet every Sunday at 10:30 AM in Mississauga. Can't make it in
+					person? Join us online on Zoom.
 				</p>
 				<ul class="mt-8 space-y-4">
 					<li class="flex gap-4">
-						<span class="icon-chip"><Icon icon="lucide:clock" class="size-5" /></span>
+						<span class="icon-chip">
+							<Icon icon="lucide:clock" class="size-5" />
+						</span>
 						<span>
 							<span class="block font-semibold">Sunday worship</span>
-							<span class="text-muted text-sm">10:30 AM, in person &amp; on Zoom</span>
+							<span class="text-muted text-sm">
+								10:30 AM, in person &amp; on Zoom
+							</span>
 						</span>
 					</li>
 					<li class="flex gap-4">
-						<span class="icon-chip"><Icon icon="lucide:map-pin" class="size-5" /></span>
+						<span class="icon-chip">
+							<Icon icon="lucide:map-pin" class="size-5" />
+						</span>
 						<span>
 							<span class="block font-semibold">Address</span>
 							<span class="text-muted text-sm">

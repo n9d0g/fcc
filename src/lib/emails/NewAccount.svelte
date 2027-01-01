@@ -14,10 +14,14 @@
 </script>
 
 <EmailLayout preview={`${displayName} created an account`} title="New account">
-	<Text class="m-0 text-xs font-semibold tracking-wide text-slate-500 uppercase">
+	<Text
+		class="m-0 text-xs font-semibold tracking-wide text-slate-500 uppercase"
+	>
 		Name
 	</Text>
-	<Text class="m-0 mt-1 text-base font-semibold text-slate-900">{displayName}</Text>
+	<Text class="m-0 mt-1 text-base font-semibold text-slate-900">
+		{displayName}
+	</Text>
 	<Link href={`mailto:${email}`} class="text-sm text-brand-dark underline">
 		{email}
 	</Link>

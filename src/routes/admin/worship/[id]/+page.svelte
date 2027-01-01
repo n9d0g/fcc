@@ -43,7 +43,7 @@
 		if (match?.artist && !songs[i].artist) songs[i].artist = match.artist
 	}
 
-	const move = <T,>(list: T[], i: number, by: number) => {
+	const move = <T>(list: T[], i: number, by: number) => {
 		const j = i + by
 		if (j < 0 || j >= list.length) return
 		;[list[i], list[j]] = [list[j], list[i]]
@@ -54,7 +54,10 @@
 	const submit =
 		(key: string, success: string): SubmitFunction =>
 		({ action, cancel }) => {
-			if (action.search.includes('delete') && !confirm('Delete this service?')) {
+			if (
+				action.search.includes('delete') &&
+				!confirm('Delete this service?')
+			) {
 				cancel()
 				return
 			}
@@ -65,7 +68,9 @@
 				if (result.type === 'success') {
 					toaster.success({ title: success })
 				} else if (result.type === 'failure') {
-					toaster.error({ title: String(result.data?.message ?? 'Something went wrong.') })
+					toaster.error({
+						title: String(result.data?.message ?? 'Something went wrong.'),
+					})
 				}
 			}
 		}
@@ -73,20 +78,26 @@
 
 {#each TEAM_FIELDS as f (f.name)}
 	<datalist id="names-{f.name}">
-		{#each namesFor(f.position) as name (name)}<option value={name}></option>{/each}
+		{#each namesFor(f.position) as name (name)}
+			<option value={name}></option>
+		{/each}
 	</datalist>
 {/each}
 <datalist id="names-backup">
 	{#each namesFor('backup') as name (name)}<option value={name}></option>{/each}
 </datalist>
 <datalist id="song-library">
-	{#each data.songLibrary as s (s.song_name)}<option value={s.song_name}>{s.artist ?? ''}</option
-		>{/each}
+	{#each data.songLibrary as s (s.song_name)}
+		<option value={s.song_name}>{s.artist ?? ''}</option>
+	{/each}
 </datalist>
 
 <FccLayout heading={`${formatSunday(data.service.service_date)}.`}>
 	<div class="space-y-10">
-		<a href="/admin/worship" class="anchor inline-flex items-center gap-1 text-sm">
+		<a
+			href="/admin/worship"
+			class="anchor inline-flex items-center gap-1 text-sm"
+		>
 			<Icon icon="lucide:arrow-left" class="size-4" />
 			All services
 		</a>
@@ -111,7 +122,9 @@
 				</label>
 				{#if data.blockedOut.length}
 					<p class="text-sm">
-						<span class="font-medium text-warning-800">Blocked out {formatSunday(service.service_date)}:</span>
+						<span class="font-medium text-warning-800">
+							Blocked out {formatSunday(service.service_date)}:
+						</span>
 						{data.blockedOut.join(', ')}
 					</p>
 				{/if}
@@ -148,13 +161,22 @@
 									bind:value={backup[i]}
 								/>
 							</label>
-							<button type="button" class="btn-icon hover:text-error-700" aria-label="Remove backup vocalist {i + 1}" onclick={() => backup.splice(i, 1)}>
+							<button
+								type="button"
+								class="btn-icon hover:text-error-700"
+								aria-label="Remove backup vocalist {i + 1}"
+								onclick={() => backup.splice(i, 1)}
+							>
 								<Icon icon="lucide:x" class="size-4" />
 							</button>
 						</div>
 					{/each}
 					{#if backup.length < SERVICE_LIMITS.backup}
-						<button type="button" class="btn btn-sm btn-outline" onclick={() => backup.push('')}>
+						<button
+							type="button"
+							class="btn btn-sm btn-outline"
+							onclick={() => backup.push('')}
+						>
 							<Icon icon="lucide:plus" class="size-4" />
 							Add a backup vocalist
 						</button>
@@ -166,7 +188,11 @@
 				<h2 id="sermon" class="h3 mb-4">Sermon</h2>
 				<div class="card grid gap-3 p-5 sm:grid-cols-2 sm:p-6">
 					{#each SERMON_FIELDS as f (f.name)}
-						<label class="label flex flex-col gap-1 text-sm {f.long ? 'sm:col-span-2' : ''}">
+						<label
+							class="label flex flex-col gap-1 text-sm {f.long
+								? 'sm:col-span-2'
+								: ''}"
+						>
 							<span>{f.label}</span>
 							{#if f.long}
 								<textarea
@@ -194,7 +220,9 @@
 				<div class="card space-y-3 p-5 sm:p-6">
 					{#each songs as song, i (i)}
 						<div class="flex flex-wrap items-end gap-2">
-							<span class="w-6 pb-2 text-sm text-muted tabular-nums">{i + 1}.</span>
+							<span class="w-6 pb-2 text-sm text-muted tabular-nums">
+								{i + 1}.
+							</span>
 							<label class="label flex min-w-48 flex-1 flex-col gap-1 text-sm">
 								<span class="sr-only">Song {i + 1} title</span>
 								<input
@@ -218,13 +246,28 @@
 								/>
 							</label>
 							<div class="flex">
-								<button type="button" class="btn-icon" aria-label="Move song {i + 1} up" onclick={() => move(songs, i, -1)}>
+								<button
+									type="button"
+									class="btn-icon"
+									aria-label="Move song {i + 1} up"
+									onclick={() => move(songs, i, -1)}
+								>
 									<Icon icon="lucide:arrow-up" class="size-4" />
 								</button>
-								<button type="button" class="btn-icon" aria-label="Move song {i + 1} down" onclick={() => move(songs, i, 1)}>
+								<button
+									type="button"
+									class="btn-icon"
+									aria-label="Move song {i + 1} down"
+									onclick={() => move(songs, i, 1)}
+								>
 									<Icon icon="lucide:arrow-down" class="size-4" />
 								</button>
-								<button type="button" class="btn-icon hover:text-error-700" aria-label="Remove song {i + 1}" onclick={() => songs.splice(i, 1)}>
+								<button
+									type="button"
+									class="btn-icon hover:text-error-700"
+									aria-label="Remove song {i + 1}"
+									onclick={() => songs.splice(i, 1)}
+								>
 									<Icon icon="lucide:x" class="size-4" />
 								</button>
 							</div>
@@ -251,13 +294,32 @@
 						<div class="flex flex-wrap items-end gap-2">
 							<label class="label flex min-w-40 flex-1 flex-col gap-1 text-sm">
 								<span class="sr-only">Name</span>
-								<input class="input" name="unavailableName" placeholder="Name" maxlength={SERVICE_LIMITS.short} bind:value={u.name} />
+								<input
+									class="input"
+									name="unavailableName"
+									placeholder="Name"
+									maxlength={SERVICE_LIMITS.short}
+									bind:value={u.name}
+								/>
 							</label>
-							<label class="label flex min-w-48 flex-[2] flex-col gap-1 text-sm">
+							<label
+								class="label flex min-w-48 flex-[2] flex-col gap-1 text-sm"
+							>
 								<span class="sr-only">Reason</span>
-								<input class="input" name="unavailableReason" placeholder="Reason (optional)" maxlength={SERVICE_LIMITS.short} bind:value={u.reason} />
+								<input
+									class="input"
+									name="unavailableReason"
+									placeholder="Reason (optional)"
+									maxlength={SERVICE_LIMITS.short}
+									bind:value={u.reason}
+								/>
 							</label>
-							<button type="button" class="btn-icon hover:text-error-700" aria-label="Remove {u.name || 'row'}" onclick={() => unavailable.splice(i, 1)}>
+							<button
+								type="button"
+								class="btn-icon hover:text-error-700"
+								aria-label="Remove {u.name || 'row'}"
+								onclick={() => unavailable.splice(i, 1)}
+							>
 								<Icon icon="lucide:x" class="size-4" />
 							</button>
 						</div>
@@ -276,7 +338,10 @@
 								type="button"
 								class="btn btn-sm btn-outline"
 								onclick={() =>
-									unavailable.push(...blockedNotListed.map((name) => ({ name, reason: '' })))}
+									unavailable.push(
+										...blockedNotListed.map((name) => ({ name, reason: '' }))
+									)
+								}
 							>
 								<Icon icon="lucide:calendar-x" class="size-4" />
 								Add everyone who blocked this date ({blockedNotListed.length})
@@ -291,12 +356,22 @@
 			<h2 id="chords" class="h3 mb-4">Chords</h2>
 			<div class="card flex flex-wrap items-end gap-3 p-5 sm:p-6">
 				{#if service.chords_url}
-					<a href={service.chords_url} target="_blank" class="btn btn-sm btn-secondary">
+					<a
+						href={service.chords_url}
+						target="_blank"
+						class="btn btn-sm btn-secondary"
+					>
 						<Icon icon="lucide:file-music" class="size-4" />
 						Current PDF
 					</a>
-					<form method="POST" action="?/removeChords" use:enhance={submit('chords', 'Chords removed')}>
-						<button class="btn btn-sm btn-outline" disabled={busy === 'chords'}>Remove</button>
+					<form
+						method="POST"
+						action="?/removeChords"
+						use:enhance={submit('chords', 'Chords removed')}
+					>
+						<button class="btn btn-sm btn-outline" disabled={busy === 'chords'}>
+							Remove
+						</button>
 					</form>
 				{/if}
 				<form
@@ -307,22 +382,39 @@
 					class="flex flex-wrap items-end gap-2"
 				>
 					<label class="label flex flex-col gap-1 text-sm">
-						<span>{service.chords_url ? 'Replace with' : 'Upload'} a PDF (up to 20 MB)</span>
-						<input class="input" type="file" name="chords" accept="application/pdf" required />
+						<span>
+							{service.chords_url ? 'Replace with' : 'Upload'} a PDF (up to 20
+							MB)
+						</span>
+						<input
+							class="input"
+							type="file"
+							name="chords"
+							accept="application/pdf"
+							required
+						/>
 					</label>
-					<button class="btn btn-sm btn-primary" disabled={busy === 'chords'}>Upload</button>
+					<button class="btn btn-sm btn-primary" disabled={busy === 'chords'}>
+						Upload
+					</button>
 				</form>
 			</div>
 		</section>
 
 		<div class="flex flex-wrap justify-between gap-2">
-			<form method="POST" action="?/delete" use:enhance={submit('delete', 'Service deleted')}>
+			<form
+				method="POST"
+				action="?/delete"
+				use:enhance={submit('delete', 'Service deleted')}
+			>
 				<button class="btn btn-outline" disabled={busy === 'delete'}>
 					<Icon icon="lucide:trash-2" class="size-4" />
 					Delete service
 				</button>
 			</form>
-			<button form="service" class="btn btn-primary" disabled={busy === 'save'}>Save service</button>
+			<button form="service" class="btn btn-primary" disabled={busy === 'save'}>
+				Save service
+			</button>
 		</div>
 	</div>
 </FccLayout>

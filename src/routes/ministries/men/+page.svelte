@@ -78,9 +78,10 @@
 			<p class="mb-2">
 				Whether you're a regular attendee or a first-timer, your presence is
 				valued, and we look forward to welcoming you. Feel free to message bro
-				<a href="https://www.facebook.com/june.bermudo" class="anchor"
-					>June Bermudo</a
-				> for more details.
+				<a href="https://www.facebook.com/june.bermudo" class="anchor">
+					June Bermudo
+				</a>
+				for more details.
 			</p>
 			<p>
 				Come and be a part of a community where men are empowered to live out
@@ -95,7 +96,11 @@
 			<h3 class="h2 mt-3 mb-8">Life together</h3>
 			<div class="grid grid-cols-1 gap-4 md:grid-cols-3">
 				<!-- svelte-ignore a11y_media_has_caption -->
-				<video controls preload="metadata" class="aspect-9/16 w-full rounded-2xl bg-primary-950 object-cover md:row-span-2 md:aspect-auto md:h-full">
+				<video
+					controls
+					preload="metadata"
+					class="aspect-9/16 w-full rounded-2xl bg-primary-950 object-cover md:row-span-2 md:aspect-auto md:h-full"
+				>
 					<source src={vid1} />
 				</video>
 				<img
@@ -105,7 +110,11 @@
 					class="aspect-video w-full rounded-2xl object-cover md:col-span-2"
 				/>
 				<!-- svelte-ignore a11y_media_has_caption -->
-				<video controls preload="metadata" class="aspect-video w-full rounded-2xl bg-primary-950 object-cover md:col-span-2">
+				<video
+					controls
+					preload="metadata"
+					class="aspect-video w-full rounded-2xl bg-primary-950 object-cover md:col-span-2"
+				>
 					<source src={vid2} />
 				</video>
 				<img
@@ -115,7 +124,11 @@
 					class="aspect-video w-full rounded-2xl object-cover md:col-span-2"
 				/>
 				<!-- svelte-ignore a11y_media_has_caption -->
-				<video controls preload="metadata" class="aspect-video w-full rounded-2xl bg-primary-950 object-cover">
+				<video
+					controls
+					preload="metadata"
+					class="aspect-video w-full rounded-2xl bg-primary-950 object-cover"
+				>
 					<source src={vid3} />
 				</video>
 				<img

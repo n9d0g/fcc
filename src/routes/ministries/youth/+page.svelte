@@ -58,11 +58,12 @@
 	>
 		{#snippet howToJoinContent()}
 			<p class="mb-2">
-				Whether you're a regular attendee or a newcomer, your presence is eagerly
-				anticipated, and we look forward to welcoming you. Contact Sis
-				<a href="https://www.facebook.com/raquel.quiambao.1" class="anchor"
-					>Raquel Quiambao</a
-				> for more details.
+				Whether you're a regular attendee or a newcomer, your presence is
+				eagerly anticipated, and we look forward to welcoming you. Contact Sis
+				<a href="https://www.facebook.com/raquel.quiambao.1" class="anchor">
+					Raquel Quiambao
+				</a>
+				for more details.
 			</p>
 			<p>
 				Come and be a part of a community where the energy and passion of youth

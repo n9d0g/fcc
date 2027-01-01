@@ -76,7 +76,7 @@
 					<span class="text-sm">
 						<span class="font-semibold">{highlight.label}</span>
 						{#if highlight.sublabel}
-							<span class="text-muted"> · {highlight.sublabel}</span>
+							<span class="text-muted">· {highlight.sublabel}</span>
 						{/if}
 					</span>
 				</div>

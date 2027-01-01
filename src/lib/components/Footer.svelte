@@ -9,8 +9,16 @@
 	const exploreLinks = navOptions.filter((option) => option.title !== 'Login')
 
 	const socials = [
-		{ href: links.socials.youtube, icon: 'fa6-brands:youtube', label: 'YouTube' },
-		{ href: links.socials.ig, icon: 'fa6-brands:instagram', label: 'Instagram' },
+		{
+			href: links.socials.youtube,
+			icon: 'fa6-brands:youtube',
+			label: 'YouTube',
+		},
+		{
+			href: links.socials.ig,
+			icon: 'fa6-brands:instagram',
+			label: 'Instagram',
+		},
 		{ href: links.socials.fb, icon: 'fa6-brands:facebook', label: 'Facebook' },
 	]
 </script>
@@ -30,9 +38,9 @@
 				</p>
 			</div>
 			<p class="mt-5 max-w-sm leading-relaxed text-primary-200">
-				A volunteer-led Alliance church in Mississauga, Ontario. A Christ-centred,
-				Holy Spirit-led community committed to building strong relationships and
-				planting healthy, reproducing churches.
+				A volunteer-led Alliance church in Mississauga, Ontario. A
+				Christ-centred, Holy Spirit-led community committed to building strong
+				relationships and planting healthy, reproducing churches.
 			</p>
 			<div class="mt-6 flex gap-2">
 				{#each socials as social}
@@ -54,11 +62,17 @@
 			<p class="eyebrow text-secondary-300">Visit us</p>
 			<ul class="mt-4 space-y-3 text-primary-100">
 				<li class="flex gap-3">
-					<Icon icon="lucide:clock" class="mt-1 size-4 shrink-0 text-secondary-300" />
+					<Icon
+						icon="lucide:clock"
+						class="mt-1 size-4 shrink-0 text-secondary-300"
+					/>
 					<span>Sundays at 10:30 AM<br />In person &amp; on Zoom</span>
 				</li>
 				<li class="flex gap-3">
-					<Icon icon="lucide:map-pin" class="mt-1 size-4 shrink-0 text-secondary-300" />
+					<Icon
+						icon="lucide:map-pin"
+						class="mt-1 size-4 shrink-0 text-secondary-300"
+					/>
 					<a
 						href={links.googleMaps}
 						target="_blank"
@@ -77,7 +91,10 @@
 			<ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 md:grid-cols-1">
 				{#each exploreLinks as option}
 					<li>
-						<a href={option.href} class="text-primary-100 hover:text-white hover:underline">
+						<a
+							href={option.href}
+							class="text-primary-100 hover:text-white hover:underline"
+						>
 							{option.title}
 						</a>
 					</li>
@@ -92,11 +109,17 @@
 		>
 			<p>
 				© 2022–{year}
-				<a class="font-semibold text-primary-100 hover:text-white" href={links.njil}>
+				<a
+					class="font-semibold text-primary-100 hover:text-white"
+					href={links.njil}
+				>
 					NJIL Development
 				</a>
 			</p>
-			<a href={links.ghReleases} class="text-xs hover:text-white hover:underline">
+			<a
+				href={links.ghReleases}
+				class="text-xs hover:text-white hover:underline"
+			>
 				v{pkgJsonInfo.version}
 			</a>
 		</div>

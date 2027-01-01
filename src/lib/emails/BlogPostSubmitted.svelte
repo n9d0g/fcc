@@ -1,5 +1,11 @@
 <script lang="ts">
-	import { Button, Hr, Link, Section, Text } from '@better-svelte-email/components'
+	import {
+		Button,
+		Hr,
+		Link,
+		Section,
+		Text,
+	} from '@better-svelte-email/components'
 	import EmailLayout from './EmailLayout.svelte'
 
 	let {
@@ -23,17 +29,23 @@
 	preview={`${authorName} submitted "${title}" for approval`}
 	title="Blog post awaiting approval"
 >
-	<Text class="m-0 text-xs font-semibold tracking-wide text-slate-500 uppercase">
+	<Text
+		class="m-0 text-xs font-semibold tracking-wide text-slate-500 uppercase"
+	>
 		Author
 	</Text>
-	<Text class="m-0 mt-1 text-base font-semibold text-slate-900">{authorName}</Text>
+	<Text class="m-0 mt-1 text-base font-semibold text-slate-900">
+		{authorName}
+	</Text>
 	<Link href={`mailto:${email}`} class="text-sm text-brand-dark underline">
 		{email}
 	</Link>
 
 	<Hr class="my-6 border-slate-200" />
 
-	<Text class="m-0 text-xs font-semibold tracking-wide text-slate-500 uppercase">
+	<Text
+		class="m-0 text-xs font-semibold tracking-wide text-slate-500 uppercase"
+	>
 		Post
 	</Text>
 	<Text class="m-0 mt-2 text-lg font-semibold text-slate-900">{title}</Text>

@@ -64,11 +64,11 @@
 		{#snippet howToJoinContent()}
 			<p class="mb-2">
 				Whether you're a regular attendee or a first-timer, your presence is
-				cherished, and we look forward to welcoming you. For more details, please
-				feel free to contact Sis
-				<a href="https://www.facebook.com/omarcelinozarate" class="anchor"
-					>Olive Zarate</a
-				>.
+				cherished, and we look forward to welcoming you. For more details,
+				please feel free to contact Sis
+				<a href="https://www.facebook.com/omarcelinozarate" class="anchor">
+					Olive Zarate
+				</a>.
 			</p>
 			<p>
 				Come and be a part of a community where women are empowered to embrace

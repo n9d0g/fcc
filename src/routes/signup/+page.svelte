@@ -19,18 +19,31 @@
 	<section class="flex items-center justify-center">
 		<div class="card mx-auto w-full max-w-lg p-6 sm:p-10">
 			<nav class="mb-8 flex flex-wrap gap-2 rounded-full bg-surface-100 p-1">
-				<a href="/login" class="btn btn-sm flex-1 text-muted hover:text-ink">Log in</a>
-				<span class="btn btn-sm flex-1 bg-white text-ink shadow-sm" aria-current="page">
+				<a href="/login" class="btn btn-sm flex-1 text-muted hover:text-ink">
+					Log in
+				</a>
+				<span
+					class="btn btn-sm flex-1 bg-white text-ink shadow-sm"
+					aria-current="page"
+				>
 					Sign up
 				</span>
 			</nav>
 
 			{#if errorMessage}
-				<p class="mb-4 rounded-xl border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700">{errorMessage}</p>
+				<p
+					class="mb-4 rounded-xl border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
+				>
+					{errorMessage}
+				</p>
 			{/if}
 
 			{#if success}
-				<p class="mb-4 rounded-xl border border-success-200 bg-success-50 px-4 py-3 text-sm text-success-700">{success}</p>
+				<p
+					class="mb-4 rounded-xl border border-success-200 bg-success-50 px-4 py-3 text-sm text-success-700"
+				>
+					{success}
+				</p>
 				<a
 					class="btn btn-outline w-full"
 					href="/login?mode=confirm&email={encodeURIComponent(email)}"
@@ -57,7 +70,9 @@
 							value={displayName}
 							required
 						/>
-						<span id="display-name-hint" class="text-sm text-muted">{DISPLAY_NAME_HINT}</span>
+						<span id="display-name-hint" class="text-sm text-muted">
+							{DISPLAY_NAME_HINT}
+						</span>
 					</label>
 
 					<label class="label flex flex-col gap-2">
@@ -88,7 +103,9 @@
 
 					<Turnstile />
 
-					<button class="btn btn-primary btn-lg" type="submit">Create account</button>
+					<button class="btn btn-primary btn-lg" type="submit">
+						Create account
+					</button>
 				</form>
 
 				<p class="mt-6 text-center text-sm text-muted">

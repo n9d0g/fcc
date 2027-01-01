@@ -13,11 +13,16 @@
 		fetchpriority="high"
 	/>
 	<!-- Even tint over the whole photo so the white copy stays readable -->
-	<div class="absolute inset-0 -z-10 bg-primary-950/65" aria-hidden="true"></div>
+	<div
+		class="absolute inset-0 -z-10 bg-primary-950/65"
+		aria-hidden="true"
+	></div>
 
 	<div class="wrap w-full pt-40 pb-12 md:pb-16 lg:py-24">
 		<!-- Soft shadow lifts the copy off the busier parts of the photo -->
-		<div class="max-w-xl text-white [text-shadow:0_1px_14px_rgb(0_0_0/0.5)] lg:max-w-lg">
+		<div
+			class="max-w-xl text-white [text-shadow:0_1px_14px_rgb(0_0_0/0.5)] lg:max-w-lg"
+		>
 			<p class="eyebrow flex items-center gap-2 text-secondary-200">
 				<span class="size-1.5 rounded-full bg-secondary-300"></span>
 				Mississauga · Sundays 10:30 AM
@@ -50,7 +55,10 @@
 				</a>
 			</div>
 			<p class="mt-8 flex items-center gap-2 text-sm text-white/90">
-				<Icon icon="lucide:heart-handshake" class="size-4 shrink-0 text-secondary-300" />
+				<Icon
+					icon="lucide:heart-handshake"
+					class="size-4 shrink-0 text-secondary-300"
+				/>
 				Everyone's welcome. Come as you are, in person or online.
 			</p>
 		</div>

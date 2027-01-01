@@ -3,7 +3,8 @@
 	import { fade } from 'svelte/transition'
 
 	// Svelte 5 props with bindable
-	let { label, bindVal = $bindable('') }: { label: string; bindVal?: string } = $props()
+	let { label, bindVal = $bindable('') }: { label: string; bindVal?: string } =
+		$props()
 
 	const id = $props.id()
 </script>

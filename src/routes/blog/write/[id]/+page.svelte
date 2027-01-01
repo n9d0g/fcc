@@ -42,7 +42,9 @@
 <FccLayout heading={data.post ? 'Edit Post.' : 'New Post.'}>
 	<section class="mx-auto max-w-3xl">
 		{#if locked && post}
-			<div class="card flex flex-col items-center gap-6 p-8 text-center sm:p-12">
+			<div
+				class="card flex flex-col items-center gap-6 p-8 text-center sm:p-12"
+			>
 				<span class="icon-chip size-14">
 					<Icon icon="lucide:lock" class="size-6" />
 				</span>
@@ -55,10 +57,13 @@
 		{:else}
 			{#if post}
 				<p class="text-muted mb-4 text-sm">
-					Status: <span class="font-medium text-ink">{POST_STATUS_LABEL[post.status]}</span>
+					Status:
+					<span class="font-medium text-ink">
+						{POST_STATUS_LABEL[post.status]}
+					</span>
 					{#if post.status === 'pending'}
-						· Saving changes keeps it in the review queue unless you save it as a
-						draft.
+						· Saving changes keeps it in the review queue unless you save it as
+						a draft.
 					{/if}
 				</p>
 				{#if post.status === 'rejected' && post.review_note}
@@ -126,7 +131,8 @@
 					<div class="flex items-start justify-between gap-4 text-sm">
 						<p id="body-help" class="text-muted">
 							Leave a blank line between paragraphs. Start a line with
-							<code>## </code> for a heading or <code>- </code> for a bullet point.
+							<code>##</code> for a heading or <code>-</code> for a bullet
+							point.
 						</p>
 						<p class="text-muted shrink-0 tabular-nums">
 							{body.length.toLocaleString()}/{BLOG_LIMITS.body.toLocaleString()}
@@ -147,7 +153,9 @@
 				{/if}
 
 				<!-- Save draft comes first so pressing Enter saves rather than deletes -->
-				<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-end">
+				<div
+					class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-end"
+				>
 					<button
 						class="btn btn-outline"
 						name="intent"

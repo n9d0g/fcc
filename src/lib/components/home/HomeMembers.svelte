@@ -33,21 +33,25 @@
 	]
 </script>
 
-<section class="section relative isolate overflow-hidden bg-primary-950 text-white">
+<section
+	class="section relative isolate overflow-hidden bg-primary-950 text-white"
+>
 	<div
 		class="absolute -top-32 -right-32 -z-10 size-96 rounded-full bg-secondary-500/15 blur-3xl"
 		aria-hidden="true"
 	></div>
 
-	<div class="wrap grid gap-12 lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-16">
+	<div
+		class="wrap grid gap-12 lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-16"
+	>
 		<div>
 			<p class="eyebrow text-secondary-200">For our church family</p>
 			<h2 class="h2 mt-3 text-white" data-testid="members-header">
 				Already part of FCC? Create your account.
 			</h2>
 			<p class="mt-5 text-lg leading-relaxed text-white/85">
-				A free account brings the ways you serve at FCC into one place. It takes a
-				minute to set up with your name and email.
+				A free account brings the ways you serve at FCC into one place. It takes
+				a minute to set up with your name and email.
 			</p>
 			<div class="mt-8 flex flex-wrap gap-3">
 				<a

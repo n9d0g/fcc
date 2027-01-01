@@ -128,21 +128,27 @@
 				<p class="eyebrow">At the heart of the Alliance</p>
 				<h2 id="fourfold-gospel" class="h2 mt-3">The Fourfold Gospel</h2>
 				<p class="lede mt-4">
-					A. B. Simpson summed up the Gospel in four words about Jesus. More than a
-					century later, they're still at the centre of every Alliance church,
-					including ours.
+					A. B. Simpson summed up the Gospel in four words about Jesus. More
+					than a century later, they're still at the centre of every Alliance
+					church, including ours.
 				</p>
 			</div>
 			<ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
 				{#each fourfoldGospel as item (item.title)}
 					<li class="card flex h-full flex-col gap-4 p-6">
-						<span class="icon-chip"><Icon icon={item.icon} class="size-5" /></span>
+						<span class="icon-chip">
+							<Icon icon={item.icon} class="size-5" />
+						</span>
 						<h3 class="h4">
-							<span class="text-muted block text-sm font-normal">Jesus is our</span>
+							<span class="text-muted block text-sm font-normal">
+								Jesus is our
+							</span>
 							{item.title}
 						</h3>
 						<p class="text-muted flex-1">{item.text}</p>
-						<p class="text-xs font-medium text-secondary-700">{item.reference}</p>
+						<p class="text-xs font-medium text-secondary-700">
+							{item.reference}
+						</p>
 					</li>
 				{/each}
 			</ul>
@@ -155,8 +161,8 @@
 					<p class="eyebrow">What we believe</p>
 					<p class="lede mt-3">
 						Our core values describe the kind of church we want to be. Our
-						statement of faith summarizes the truths we hold in common with Alliance
-						churches across Canada.
+						statement of faith summarizes the truths we hold in common with
+						Alliance churches across Canada.
 					</p>
 					<button onclick={handleComplete} class="btn btn-outline mt-6">
 						<Icon icon="lucide:arrow-left" class="size-4" />
@@ -184,9 +190,9 @@
 				<p class="eyebrow">Our roots</p>
 				<h2 id="alliance-history" class="h2 mt-3">How the Alliance began</h2>
 				<p class="lede mt-4">
-					The Alliance didn't start as a denomination. It started as a movement of
-					ordinary believers who wanted to know Jesus more deeply and to tell the
-					world about Him.
+					The Alliance didn't start as a denomination. It started as a movement
+					of ordinary believers who wanted to know Jesus more deeply and to tell
+					the world about Him.
 				</p>
 			</div>
 
@@ -201,7 +207,9 @@
 							{event.year}
 						</p>
 						<h3 class="h4 mt-1">{event.title}</h3>
-						<p class="text-muted mt-2 max-w-2xl leading-relaxed">{event.text}</p>
+						<p class="text-muted mt-2 max-w-2xl leading-relaxed">
+							{event.text}
+						</p>
 					</li>
 				{/each}
 			</ol>
@@ -227,8 +235,8 @@
 				</figcaption>
 			</figure>
 			<p class="mt-8 max-w-2xl text-primary-100">
-				That line captures the Alliance at its best: not chasing experiences, but
-				Jesus Himself. We'd love for you to discover Him with us.
+				That line captures the Alliance at its best: not chasing experiences,
+				but Jesus Himself. We'd love for you to discover Him with us.
 			</p>
 			<h2 id="beliefs-next" class="sr-only">Next steps</h2>
 			<div class="mt-8 flex flex-col gap-3 sm:flex-row">

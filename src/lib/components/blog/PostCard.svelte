@@ -16,7 +16,9 @@
 	} = $props()
 </script>
 
-<article class="card group relative flex h-full flex-col gap-3 p-6 transition hover:shadow-lift">
+<article
+	class="card group relative flex h-full flex-col gap-3 p-6 transition hover:shadow-lift"
+>
 	<p class="text-muted text-xs">
 		{#if post.published_at}
 			<time datetime={post.published_at}>
